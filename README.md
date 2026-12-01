@@ -24,7 +24,7 @@ Need a specific version, or installing on a restricted/headless instance? Go to 
 
 ## Operations
 
-The node supports one main operation: `Search`. You can use it to search from all of the supported engines.
+Every engine is its own action, such as **Search Google**, **Get Google Maps reviews** or **Ask ChatGPT**. In the n8n actions panel they are grouped by family: Google, Google Maps, Google Shopping, Google Flights & Hotels, Google Ads Transparency, Bing, ChatGPT & Gemini, DuckDuckGo, Yandex, Baidu, YouTube, TikTok, Meta Ad Library, Instagram, LinkedIn and Reddit.
 
 ## Credentials
 
@@ -47,7 +47,7 @@ The node supports one main operation: `Search`. You can use it to search from al
 
 1. Create a SearchApi credential in n8n.
 2. Go to the **SearchApi** node and select your **Credential**.
-3. Select the **Engine** you want to use.
+3. Select the **Resource** (engine family) and the **Operation** (engine) you want to use.
 4. Enter the parameters for the engine. After selection, you will see the parameters for the engine. There are also optional parameters that you can use to further refine your search.
 5. Click **Execute** to receive the response as JSON.
 
