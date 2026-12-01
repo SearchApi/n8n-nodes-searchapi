@@ -165,7 +165,7 @@ export class SearchApi implements INodeType {
 		version: [1, 2],
 		defaultVersion: 2,
 		description:
-			'Access real-time search results from Google, Google Images, Google Maps, Google Shopping and more, plus AI answers with cited sources from Google AI Mode, ChatGPT, Gemini and Bing Copilot. Use this when you need current, up-to-date information, product searches, location data, or visual content that may not be available in your training data.',
+			'Access real-time search results from Google, Google Images, Google Maps, Google Shopping and more, plus AI answers with cited sources from Google AI Mode, ChatGPT, Gemini and Bing Copilot, and real estate listings from Zillow, Redfin and Realtor.com. Use this when you need current, up-to-date information, product searches, location data, property listings, or visual content that may not be available in your training data.',
 		subtitle: '={{ $parameter["operation"] === "search" ? $parameter["resource"] : $parameter["operation"] }}',
 		defaults: { name: 'SearchApi' },
 		codex: {

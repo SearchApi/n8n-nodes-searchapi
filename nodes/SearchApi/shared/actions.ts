@@ -81,4 +81,9 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	tiktok_ads_library: { action: 'Search TikTok ads', description: 'Find ads in the TikTok Ads Library' },
 	tiktok_ads_library_advertiser_search: { action: 'Search TikTok advertisers', description: 'Find advertisers in the TikTok Ads Library' },
 	tiktok_ads_library_ad_details: { action: 'Get a TikTok ad', description: 'Get details for one ad in the TikTok Ads Library' },
+
+	// Real estate
+	zillow: { action: 'Search Zillow', description: 'Get Zillow home listings for a location, with prices and details' },
+	redfin_search: { action: 'Search Redfin', description: 'Get Redfin home listings for a location, with prices and details' },
+	realtor_search: { action: 'Search Realtor.com', description: 'Get Realtor.com home listings for a location, with prices and details' },
 };

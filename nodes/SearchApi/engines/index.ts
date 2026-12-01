@@ -53,3 +53,6 @@ export { google_ai_overview } from './google_ai_overview';
 export { chatgpt } from './chatgpt';
 export { gemini } from './gemini';
 export { bing_copilot } from './bing_copilot';
+export { zillow } from './zillow';
+export { redfin_search } from './redfin_search';
+export { realtor_search } from './realtor_search';
