@@ -148,7 +148,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              baths_max: '={{$value}}',
+              baths_max: '={{$value || ""}}',
             },
           },
         },
@@ -165,7 +165,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              baths_min: '={{$value}}',
+              baths_min: '={{$value || ""}}',
             },
           },
         },
@@ -183,7 +183,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              beds_max: '={{$value}}',
+              beds_max: '={{$value || ""}}',
             },
           },
         },
@@ -201,7 +201,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              beds_min: '={{$value}}',
+              beds_min: '={{$value || ""}}',
             },
           },
         },
@@ -241,7 +241,7 @@ const properties: INodeProperties[] = [
           numberPrecision: 0,
         },
         default: 0,
-        description: 'Maximum monthly HOA fee in US dollars',
+        description: 'Maximum monthly HOA fee in US dollars. 0 keeps homes without an HOA fee.',
         routing: {
           request: {
             qs: {
@@ -317,7 +317,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              lot_size_min: '={{$value}}',
+              lot_size_min: '={{$value || ""}}',
             },
           },
         },
@@ -327,15 +327,15 @@ const properties: INodeProperties[] = [
         name: 'parking_spots',
         type: 'number',
         typeOptions: {
-          minValue: 1,
+          minValue: 0,
           numberPrecision: 0,
         },
-        default: 1,
+        default: 0,
         description: 'Minimum number of garage spaces',
         routing: {
           request: {
             qs: {
-              parking_spots: '={{$value}}',
+              parking_spots: '={{$value || ""}}',
             },
           },
         },
@@ -369,7 +369,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              price_min: '={{$value}}',
+              price_min: '={{$value || ""}}',
             },
           },
         },
@@ -429,7 +429,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              sqft_min: '={{$value}}',
+              sqft_min: '={{$value || ""}}',
             },
           },
         },
@@ -439,15 +439,15 @@ const properties: INodeProperties[] = [
         name: 'year_built_max',
         type: 'number',
         typeOptions: {
-          minValue: 1800,
+          minValue: 0,
           numberPrecision: 0,
         },
-        default: 2026,
-        description: 'Latest year built',
+        default: 0,
+        description: 'Latest year built. Default is unlimited.',
         routing: {
           request: {
             qs: {
-              year_built_max: '={{$value}}',
+              year_built_max: '={{$value || ""}}',
             },
           },
         },
@@ -457,15 +457,15 @@ const properties: INodeProperties[] = [
         name: 'year_built_min',
         type: 'number',
         typeOptions: {
-          minValue: 1800,
+          minValue: 0,
           numberPrecision: 0,
         },
-        default: 1800,
+        default: 0,
         description: 'Earliest year built',
         routing: {
           request: {
             qs: {
-              year_built_min: '={{$value}}',
+              year_built_min: '={{$value || ""}}',
             },
           },
         },

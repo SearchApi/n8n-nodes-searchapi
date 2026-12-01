@@ -110,7 +110,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              baths_min: '={{$value}}',
+              baths_min: '={{$value || ""}}',
             },
           },
         },
@@ -128,7 +128,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              beds_max: '={{$value}}',
+              beds_max: '={{$value || ""}}',
             },
           },
         },
@@ -146,7 +146,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              beds_min: '={{$value}}',
+              beds_min: '={{$value || ""}}',
             },
           },
         },
@@ -244,7 +244,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              lot_size_min: '={{$value}}',
+              lot_size_min: '={{$value || ""}}',
             },
           },
         },
@@ -254,15 +254,15 @@ const properties: INodeProperties[] = [
         name: 'parking_spots',
         type: 'number',
         typeOptions: {
-          minValue: 1,
+          minValue: 0,
           numberPrecision: 0,
         },
-        default: 1,
+        default: 0,
         description: 'Minimum number of parking spots',
         routing: {
           request: {
             qs: {
-              parking_spots: '={{$value}}',
+              parking_spots: '={{$value || ""}}',
             },
           },
         },
@@ -298,7 +298,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              price_min: '={{$value}}',
+              price_min: '={{$value || ""}}',
             },
           },
         },
@@ -319,6 +319,11 @@ const properties: INodeProperties[] = [
         ],
         default: 90,
         description: 'Number of days back a sold search reaches. Applies to the Sold listing status only. Defaults to 90.',
+        displayOptions: {
+          show: {
+            '/listing_status': ['sold'],
+          },
+        },
         routing: {
           request: {
             qs: {
@@ -382,7 +387,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              sqft_min: '={{$value}}',
+              sqft_min: '={{$value || ""}}',
             },
           },
         },
@@ -392,15 +397,15 @@ const properties: INodeProperties[] = [
         name: 'stories_min',
         type: 'number',
         typeOptions: {
-          minValue: 1,
+          minValue: 0,
           numberPrecision: 0,
         },
-        default: 1,
+        default: 0,
         description: 'Minimum number of stories',
         routing: {
           request: {
             qs: {
-              stories_min: '={{$value}}',
+              stories_min: '={{$value || ""}}',
             },
           },
         },

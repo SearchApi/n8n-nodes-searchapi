@@ -156,15 +156,15 @@ const properties: INodeProperties[] = [
         name: 'baths_min',
         type: 'number',
         typeOptions: {
-          minValue: 1,
+          minValue: 0,
           maxValue: 4,
         },
-        default: 1,
+        default: 0,
         description: 'Minimum number of bathrooms, from 1 to 4',
         routing: {
           request: {
             qs: {
-              baths_min: '={{$value}}',
+              baths_min: '={{$value || ""}}',
             },
           },
         },
@@ -174,16 +174,16 @@ const properties: INodeProperties[] = [
         name: 'beds_min',
         type: 'number',
         typeOptions: {
-          minValue: 1,
+          minValue: 0,
           maxValue: 5,
           numberPrecision: 0,
         },
-        default: 1,
+        default: 0,
         description: 'Minimum number of bedrooms, from 1 to 5',
         routing: {
           request: {
             qs: {
-              beds_min: '={{$value}}',
+              beds_min: '={{$value || ""}}',
             },
           },
         },
@@ -217,10 +217,18 @@ const properties: INodeProperties[] = [
       {
         displayName: 'Home Type',
         name: 'home_type',
-        type: 'string',
-        default: '',
-        placeholder: 'house,condo',
-        description: 'Comma-separated list of property types to include (e.g., "house,condo")',
+        type: 'multiOptions',
+        options: [
+          { name: 'Apartment', value: 'apartment' },
+          { name: 'Condo', value: 'condo' },
+          { name: 'House', value: 'house' },
+          { name: 'Land', value: 'land' },
+          { name: 'Manufactured', value: 'manufactured' },
+          { name: 'Multi-Family', value: 'multi_family' },
+          { name: 'Townhouse', value: 'townhouse' },
+        ],
+        default: [],
+        description: 'Property types to include. All types are included by default.',
         routing: {
           request: {
             qs: {
@@ -272,7 +280,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              lot_size_min: '={{$value}}',
+              lot_size_min: '={{$value || ""}}',
             },
           },
         },
@@ -282,15 +290,15 @@ const properties: INodeProperties[] = [
         name: 'parking_spots',
         type: 'number',
         typeOptions: {
-          minValue: 1,
+          minValue: 0,
           numberPrecision: 0,
         },
-        default: 1,
+        default: 0,
         description: 'Minimum number of parking spots',
         routing: {
           request: {
             qs: {
-              parking_spots: '={{$value}}',
+              parking_spots: '={{$value || ""}}',
             },
           },
         },
@@ -324,7 +332,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              price_min: '={{$value}}',
+              price_min: '={{$value || ""}}',
             },
           },
         },
@@ -358,7 +366,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              rent_min: '={{$value}}',
+              rent_min: '={{$value || ""}}',
             },
           },
         },
@@ -420,7 +428,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              sqft_min: '={{$value}}',
+              sqft_min: '={{$value || ""}}',
             },
           },
         },
@@ -430,15 +438,15 @@ const properties: INodeProperties[] = [
         name: 'year_built_max',
         type: 'number',
         typeOptions: {
-          minValue: 1800,
+          minValue: 0,
           numberPrecision: 0,
         },
-        default: 2026,
-        description: 'Maximum year built',
+        default: 0,
+        description: 'Maximum year built. Default is unlimited.',
         routing: {
           request: {
             qs: {
-              year_built_max: '={{$value}}',
+              year_built_max: '={{$value || ""}}',
             },
           },
         },
@@ -448,15 +456,15 @@ const properties: INodeProperties[] = [
         name: 'year_built_min',
         type: 'number',
         typeOptions: {
-          minValue: 1800,
+          minValue: 0,
           numberPrecision: 0,
         },
-        default: 1800,
+        default: 0,
         description: 'Minimum year built',
         routing: {
           request: {
             qs: {
-              year_built_min: '={{$value}}',
+              year_built_min: '={{$value || ""}}',
             },
           },
         },
