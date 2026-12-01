@@ -265,11 +265,26 @@ const properties: INodeProperties[] = [
     default: {},
     options: [
       {
+        displayName: 'Next Page Token',
+        name: 'next_page_token',
+        type: 'string',
+        typeOptions: { password: true },
+        default: '',
+        description: 'Token from pagination.next_page_token in the previous response. The next page starts right after the last organic result of that response. Takes precedence over page. Use it with the same query.',
+        routing: {
+          request: {
+            qs: {
+              next_page_token: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
         displayName: 'Page Number',
         name: 'page',
         type: 'string',
         default: '1',
-        description: 'Page of results to return — defaults to 1. Use with num to paginate.',
+        description: 'Page of results to return — defaults to 1. Bing\'s first page can hold fewer than 10 organic results, so page 2 (which always starts at result 11) may skip some. Use next_page_token to continue right after the last result.',
         routing: {
           request: {
             qs: {
@@ -283,7 +298,7 @@ const properties: INodeProperties[] = [
         name: 'num',
         type: 'string',
         default: '10',
-        description: 'Number of results per page — maximum 50. Use with page to paginate.',
+        description: 'Deprecated: phased out by Bing and no longer has any effect. Use next_page_token to fetch more results.',
         routing: {
           request: {
             qs: {
