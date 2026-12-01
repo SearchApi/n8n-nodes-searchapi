@@ -2,6 +2,7 @@ import { INodeType, INodeTypeDescription, INodeProperties, INodePropertyOptions,
 import * as engineModules from './engines';
 import { ENGINE_ACTIONS } from './shared/actions';
 import { ENGINE_GROUPS, EngineGroup, SEARCH_ALIASES } from './shared/groups';
+import { legacyCollections } from './shared/legacy';
 
 interface Engine {
 	resource: INodePropertyOptions;
@@ -110,6 +111,12 @@ function versionOneProperties(): INodeProperties[] {
 		}),
 		...engines.map((engine) => docsNotice(engine, { ...v1, resource: [engine.resource.value as string] })),
 		...engines.flatMap((engine) => engine.properties.map((property) => withShow(property, v1))),
+		// Last, so a value saved by 2.0.4 wins over today's field default for the same query key.
+		...engines.flatMap((engine) =>
+			legacyCollections(engine.resource.value as string, engine.properties).map((property) =>
+				withShow(property, { ...v1, resource: [engine.resource.value as string] }),
+			),
+		),
 	];
 }
 
