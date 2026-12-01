@@ -1,6 +1,6 @@
-// What each engine shows in the n8n actions panel. n8n lists one action per
-// operation, grouped under its resource, so every engine gets its own
-// "search" operation with a readable action name and a short description.
+// What each engine shows in the n8n actions panel: n8n lists one action per
+// operation option, so each engine gets a readable action name and a short
+// description (v1: its 'search' option, v2: its engine option).
 export interface EngineAction {
 	action: string;
 	description: string;
