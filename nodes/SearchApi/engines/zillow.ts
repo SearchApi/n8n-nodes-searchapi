@@ -17,7 +17,7 @@ const properties: INodeProperties[] = [
     name: 'q',
     type: 'string',
     default: '',
-    description: 'Location search query (e.g., "New York, NY", "Miami, FL", "10001"). Required unless Bounding Box, or Latitude, Longitude and Radius are provided. Bounding Box and the circle take precedence over the search query.',
+    description: 'Location search query (e.g., "New York, NY", "Miami, FL", "10001"). Required unless Bounding Box, Polygon, or Latitude, Longitude and Radius are provided. Bounding Box, Polygon and the circle take precedence over the search query.',
     displayOptions,
     routing: {
       request: {
@@ -61,7 +61,7 @@ const properties: INodeProperties[] = [
         type: 'string',
         default: '',
         placeholder: '[[29.5326,-98.3887],[29.4456,-98.4757]]',
-        description: 'Map area to search in. Format: [[ne_lat,ne_lng],[sw_lat,sw_lng]]. Cannot be used together with Latitude, Longitude and Radius.',
+        description: 'Map area to search in. Format: [[ne_lat,ne_lng],[sw_lat,sw_lng]]. Cannot be used together with Polygon or Latitude, Longitude and Radius.',
         routing: {
           request: {
             qs: {
@@ -104,6 +104,21 @@ const properties: INodeProperties[] = [
           request: {
             qs: {
               lon: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Polygon',
+        name: 'polygon',
+        type: 'string',
+        default: '',
+        placeholder: '[[29.4520,-98.4790],[29.4170,-98.4500],[29.3990,-98.5080]]',
+        description: 'Shape to search in. Format: [[lat,lng],[lat,lng],[lat,lng],...] with 3 to 1000 points. The last point connects back to the first. Cannot be used together with Bounding Box or Latitude, Longitude and Radius.',
+        routing: {
+          request: {
+            qs: {
+              polygon: '={{$value}}',
             },
           },
         },
@@ -224,6 +239,58 @@ const properties: INodeProperties[] = [
           request: {
             qs: {
               keywords: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Lot Size Max',
+        name: 'lot_size_max',
+        type: 'number',
+        typeOptions: {
+          minValue: 0,
+        },
+        default: 0,
+        description: 'Maximum lot size in square feet. Default is unlimited.',
+        routing: {
+          request: {
+            qs: {
+              lot_size_max: '={{$value || ""}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Lot Size Min',
+        name: 'lot_size_min',
+        type: 'number',
+        typeOptions: {
+          minValue: 0,
+        },
+        default: 0,
+        description: 'Minimum lot size in square feet',
+        routing: {
+          request: {
+            qs: {
+              lot_size_min: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Parking Spots',
+        name: 'parking_spots',
+        type: 'number',
+        typeOptions: {
+          minValue: 1,
+          numberPrecision: 0,
+        },
+        default: 1,
+        description: 'Minimum number of parking spots',
+        routing: {
+          request: {
+            qs: {
+              parking_spots: '={{$value}}',
             },
           },
         },
@@ -405,6 +472,34 @@ const properties: INodeProperties[] = [
     default: {},
     options: [
       {
+        displayName: 'Has AC',
+        name: 'has_ac',
+        type: 'boolean',
+        default: false,
+        description: 'Whether to show only properties with air conditioning',
+        routing: {
+          request: {
+            qs: {
+              has_ac: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Has Basement',
+        name: 'has_basement',
+        type: 'boolean',
+        default: false,
+        description: 'Whether to show only properties with a basement',
+        routing: {
+          request: {
+            qs: {
+              has_basement: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
         displayName: 'Has Garage',
         name: 'has_garage',
         type: 'boolean',
@@ -428,6 +523,34 @@ const properties: INodeProperties[] = [
           request: {
             qs: {
               has_pool: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Is 3D Home',
+        name: 'is_3d_home',
+        type: 'boolean',
+        default: false,
+        description: 'Whether to show only properties with a 3D tour',
+        routing: {
+          request: {
+            qs: {
+              is_3d_home: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Is Coming Soon',
+        name: 'is_coming_soon',
+        type: 'boolean',
+        default: false,
+        description: 'Whether to include coming soon listings. Zillow includes them by default, so add this and leave it off to leave them out. Ignored when Listing Status is Pending.',
+        routing: {
+          request: {
+            qs: {
+              is_coming_soon: '={{$value}}',
             },
           },
         },
@@ -461,6 +584,20 @@ const properties: INodeProperties[] = [
         },
       },
       {
+        displayName: 'Is Pending',
+        name: 'is_pending',
+        type: 'boolean',
+        default: false,
+        description: 'Whether to include pending and under contract listings',
+        routing: {
+          request: {
+            qs: {
+              is_pending: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
         displayName: 'Is Price Reduced',
         name: 'is_price_reduced',
         type: 'boolean',
@@ -470,6 +607,20 @@ const properties: INodeProperties[] = [
           request: {
             qs: {
               is_price_reduced: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Is Single Story',
+        name: 'is_single_story',
+        type: 'boolean',
+        default: false,
+        description: 'Whether to show only single-story properties',
+        routing: {
+          request: {
+            qs: {
+              is_single_story: '={{$value}}',
             },
           },
         },

@@ -289,6 +289,58 @@ const properties: INodeProperties[] = [
         },
       },
       {
+        displayName: 'Lot Size Max',
+        name: 'lot_size_max',
+        type: 'number',
+        typeOptions: {
+          minValue: 0,
+        },
+        default: 0,
+        description: 'Maximum lot size in square feet. Default is unlimited.',
+        routing: {
+          request: {
+            qs: {
+              lot_size_max: '={{$value || ""}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Lot Size Min',
+        name: 'lot_size_min',
+        type: 'number',
+        typeOptions: {
+          minValue: 0,
+        },
+        default: 0,
+        description: 'Minimum lot size in square feet',
+        routing: {
+          request: {
+            qs: {
+              lot_size_min: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Parking Spots',
+        name: 'parking_spots',
+        type: 'number',
+        typeOptions: {
+          minValue: 1,
+          numberPrecision: 0,
+        },
+        default: 1,
+        description: 'Minimum number of garage spaces',
+        routing: {
+          request: {
+            qs: {
+              parking_spots: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
         displayName: 'Price Max',
         name: 'price_max',
         type: 'number',
@@ -429,6 +481,34 @@ const properties: INodeProperties[] = [
     default: {},
     options: [
       {
+        displayName: 'Has AC',
+        name: 'has_ac',
+        type: 'boolean',
+        default: false,
+        description: 'Whether to show only homes with central air conditioning',
+        routing: {
+          request: {
+            qs: {
+              has_ac: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Has Basement',
+        name: 'has_basement',
+        type: 'boolean',
+        default: false,
+        description: 'Whether to show only homes with a basement',
+        routing: {
+          request: {
+            qs: {
+              has_basement: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
         displayName: 'Has Garage',
         name: 'has_garage',
         type: 'boolean',
@@ -461,7 +541,7 @@ const properties: INodeProperties[] = [
         name: 'is_cat_friendly',
         type: 'boolean',
         default: false,
-        description: 'Whether to show only homes that allow cats',
+        description: 'Whether to show only homes that allow cats. Works only when Listing Status is For Rent.',
         routing: {
           request: {
             qs: {
@@ -475,7 +555,7 @@ const properties: INodeProperties[] = [
         name: 'is_dog_friendly',
         type: 'boolean',
         default: false,
-        description: 'Whether to show only homes that allow dogs',
+        description: 'Whether to show only homes that allow dogs. Works only when Listing Status is For Rent.',
         routing: {
           request: {
             qs: {
@@ -522,6 +602,20 @@ const properties: INodeProperties[] = [
           request: {
             qs: {
               is_open_house: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Is Single Story',
+        name: 'is_single_story',
+        type: 'boolean',
+        default: false,
+        description: 'Whether to show only single-story homes',
+        routing: {
+          request: {
+            qs: {
+              is_single_story: '={{$value}}',
             },
           },
         },

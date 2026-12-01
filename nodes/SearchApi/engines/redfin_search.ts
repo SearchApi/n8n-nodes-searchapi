@@ -216,6 +216,58 @@ const properties: INodeProperties[] = [
         },
       },
       {
+        displayName: 'Lot Size Max',
+        name: 'lot_size_max',
+        type: 'number',
+        typeOptions: {
+          minValue: 0,
+        },
+        default: 0,
+        description: 'Maximum lot size in square feet. Default is unlimited.',
+        routing: {
+          request: {
+            qs: {
+              lot_size_max: '={{$value || ""}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Lot Size Min',
+        name: 'lot_size_min',
+        type: 'number',
+        typeOptions: {
+          minValue: 0,
+        },
+        default: 0,
+        description: 'Minimum lot size in square feet. An acre is 43560.',
+        routing: {
+          request: {
+            qs: {
+              lot_size_min: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Parking Spots',
+        name: 'parking_spots',
+        type: 'number',
+        typeOptions: {
+          minValue: 1,
+          numberPrecision: 0,
+        },
+        default: 1,
+        description: 'Minimum number of parking spots',
+        routing: {
+          request: {
+            qs: {
+              parking_spots: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
         displayName: 'Price Max',
         name: 'price_max',
         type: 'number',
@@ -331,6 +383,24 @@ const properties: INodeProperties[] = [
           request: {
             qs: {
               sqft_min: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Stories Min',
+        name: 'stories_min',
+        type: 'number',
+        typeOptions: {
+          minValue: 1,
+          numberPrecision: 0,
+        },
+        default: 1,
+        description: 'Minimum number of stories',
+        routing: {
+          request: {
+            qs: {
+              stories_min: '={{$value}}',
             },
           },
         },
