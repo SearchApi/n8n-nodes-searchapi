@@ -3,6 +3,7 @@
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Development", "Communication", "Utility"],
+	"alias": ["SERP", "Web Search", "Google Search", "Google Maps", "YouTube", "ChatGPT", "Gemini", "Google Shopping", "Google Flights", "Ad Library"],
 	"resources": {
 		"credentialDocumentation": [
 			{

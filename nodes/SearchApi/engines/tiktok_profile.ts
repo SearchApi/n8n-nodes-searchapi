@@ -7,7 +7,7 @@ const displayOptions = {
 };
 
 const resource: INodePropertyOptions = {
-  name: 'Tiktok Profile',
+  name: 'TikTok Profile',
   value: 'tiktok_profile'
 };
 

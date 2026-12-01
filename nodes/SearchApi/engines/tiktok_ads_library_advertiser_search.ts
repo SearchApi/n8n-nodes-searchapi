@@ -7,7 +7,7 @@ const displayOptions = {
 };
 
 const resource: INodePropertyOptions = {
-  name: 'Tiktok Ads Library Advertiser Search',
+  name: 'TikTok Ads Library Advertiser Search',
   value: 'tiktok_ads_library_advertiser_search'
 };
 

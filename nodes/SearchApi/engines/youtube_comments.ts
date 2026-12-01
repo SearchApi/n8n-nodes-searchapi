@@ -8,7 +8,7 @@ const displayOptions = {
 };
 
 const resource: INodePropertyOptions = {
-  name: 'Youtube Comments',
+  name: 'YouTube Comments',
   value: 'youtube_comments'
 };
 

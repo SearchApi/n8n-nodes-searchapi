@@ -1,5 +1,6 @@
 import { INodeType, INodeTypeDescription, INodeProperties, INodePropertyOptions, IHttpRequestOptions, IExecuteSingleFunctions, NodeConnectionTypes } from 'n8n-workflow';
 import { google, google_images, google_maps, google_shopping, baidu, bing_news, google_rank_tracking, bing, google_maps_place, google_maps_reviews, google_maps_photos, google_maps_directions, google_ads_transparency_center, google_ads_transparency_center_advertiser_search, google_ads_transparency_center_ad_details, google_ads_advertiser_info, meta_ad_library, meta_ad_library_ad_details, meta_ad_library_page_info, meta_ad_library_page_search, youtube, youtube_video, youtube_channel, youtube_channel_videos, youtube_comments, youtube_transcripts, youtube_trends, google_shopping_autocomplete, google_shopping_filters, google_flights, google_flights_calendar, google_flights_location_search, google_hotels, google_hotels_property, google_hotels_autocomplete, google_news, google_jobs, tiktok_profile, instagram_profile, linkedin_ad_library, reddit_ad_library, tiktok_ads_library, tiktok_ads_library_advertiser_search, tiktok_ads_library_ad_details, yandex, yandex_reverse_image, duckduckgo, duckduckgo_light, duckduckgo_images, duckduckgo_videos, google_ai_mode, google_ai_overview, chatgpt, gemini, bing_copilot } from './engines';
+import { ENGINE_ACTIONS } from './shared/actions';
 
 interface Engine {
 	resource: INodePropertyOptions;
@@ -7,7 +8,7 @@ interface Engine {
 	docsUrl: string;
 }
 
-const engines: Engine[] = [google, google_images, google_maps, google_shopping, baidu, bing_news, google_rank_tracking, bing, google_maps_place, google_maps_reviews, google_maps_photos, google_maps_directions, google_ads_transparency_center, google_ads_transparency_center_advertiser_search, google_ads_transparency_center_ad_details, google_ads_advertiser_info, meta_ad_library, meta_ad_library_ad_details, meta_ad_library_page_info, meta_ad_library_page_search, youtube, youtube_video, youtube_channel, youtube_channel_videos, youtube_comments, youtube_transcripts, youtube_trends, google_shopping_autocomplete, google_shopping_filters, google_flights, google_flights_calendar, google_flights_location_search, google_hotels, google_hotels_property, google_hotels_autocomplete, google_news, google_jobs, tiktok_profile, instagram_profile, linkedin_ad_library, reddit_ad_library, tiktok_ads_library, tiktok_ads_library_advertiser_search, tiktok_ads_library_ad_details, yandex, yandex_reverse_image, duckduckgo, duckduckgo_light, duckduckgo_images, duckduckgo_videos, google_ai_mode, google_ai_overview, chatgpt, gemini, bing_copilot];
+const engines: Engine[] = [google, google_rank_tracking, bing, baidu, yandex, duckduckgo, duckduckgo_light, google_ai_mode, google_ai_overview, chatgpt, gemini, bing_copilot, google_images, duckduckgo_images, yandex_reverse_image, duckduckgo_videos, google_news, bing_news, google_jobs, google_maps, google_maps_place, google_maps_reviews, google_maps_photos, google_maps_directions, google_shopping, google_shopping_autocomplete, google_shopping_filters, google_flights, google_flights_calendar, google_flights_location_search, google_hotels, google_hotels_property, google_hotels_autocomplete, youtube, youtube_video, youtube_channel, youtube_channel_videos, youtube_comments, youtube_transcripts, youtube_trends, instagram_profile, tiktok_profile, google_ads_transparency_center, google_ads_transparency_center_advertiser_search, google_ads_transparency_center_ad_details, google_ads_advertiser_info, meta_ad_library, meta_ad_library_ad_details, meta_ad_library_page_info, meta_ad_library_page_search, linkedin_ad_library, reddit_ad_library, tiktok_ads_library, tiktok_ads_library_advertiser_search, tiktok_ads_library_ad_details];
 
 const AI_AGENT_PLACEHOLDER_STRINGS = ['undefined', 'null'];
 
@@ -32,7 +33,7 @@ export class SearchApi implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'SearchApi',
 		name: 'searchApi',
-		icon: 'file:searchApi.svg',
+		icon: { light: 'file:searchApi.light.svg', dark: 'file:searchApi.dark.svg' },
 		group: ['output'],
 		version: 1,
 		description:
@@ -68,31 +69,37 @@ export class SearchApi implements INodeType {
 				// eslint-disable-next-line n8n-nodes-base/node-param-default-wrong-for-options
 				default: 'google', // We default to Google, but esling is not being able to detect that it is in the options.
 			},
-			{
-				displayName: 'Operation Name',
-				name: 'operation',
-				type: 'options',
-				noDataExpression: true,
-				options: [
-					{
-						name: 'Search',
-						value: 'search',
-						action: 'Search',
-						description: 'Search using the engine specified in the resource',
-						routing: {
-							request: {
-								qs: {
-									engine: '={{ $parameter["resource"] }}',
+			// One operation list per engine, so n8n shows an action for each engine
+			// in its actions panel. The value stays 'search' for saved workflows.
+			...engines.map((engine): INodeProperties => {
+				const engineAction = ENGINE_ACTIONS[engine.resource.value as string];
+				return {
+					displayName: 'Operation',
+					name: 'operation',
+					type: 'options',
+					noDataExpression: true,
+					displayOptions: { show: { resource: [engine.resource.value as string] } },
+					options: [
+						{
+							name: 'Search',
+							value: 'search',
+							action: engineAction.action,
+							description: engineAction.description,
+							routing: {
+								request: {
+									qs: {
+										engine: '={{ $parameter["resource"] }}',
+									},
+								},
+								send: {
+									preSend: [stripEmptyQueryParams],
 								},
 							},
-							send: {
-								preSend: [stripEmptyQueryParams],
-							},
 						},
-					},
-				],
-				default: 'search',
-			},
+					],
+					default: 'search',
+				};
+			}),
 			...engines.map((engine): INodeProperties => ({
 				displayName: `For all available parameters and detailed usage, see the <a href="${engine.docsUrl}" target="_blank">${engine.resource.name} API documentation</a>.`,
 				name: `${engine.resource.value}_docs_notice`,
