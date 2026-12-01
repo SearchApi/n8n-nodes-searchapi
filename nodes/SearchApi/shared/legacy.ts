@@ -50,7 +50,7 @@ function findField(properties: INodeProperties[], name: string): INodeProperties
 
 function plainField(name: string, current?: INodeProperties): INodeProperties {
 	return {
-		displayName: current?.displayName ?? name,
+		displayName: current?.displayName ?? name.split('_').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' '),
 		name,
 		type: 'string',
 		default: '',
@@ -85,6 +85,6 @@ export function legacyCollections(engine: string, properties: INodeProperties[])
 				delete field.displayOptions;
 				delete field.required;
 				return field;
-			}),
+			}).sort((a, b) => a.displayName.localeCompare(b.displayName)),
 		}));
 }
