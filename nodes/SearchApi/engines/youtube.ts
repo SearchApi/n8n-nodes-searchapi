@@ -8,7 +8,7 @@ const displayOptions = {
 };
 
 const resource: INodePropertyOptions = {
-  name: 'Youtube',
+  name: 'YouTube',
   value: 'youtube'
 };
 

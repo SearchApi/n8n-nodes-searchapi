@@ -8,7 +8,7 @@ const displayOptions = {
 };
 
 const resource: INodePropertyOptions = {
-  name: 'Youtube Trends',
+  name: 'YouTube Trends',
   value: 'youtube_trends'
 };
 

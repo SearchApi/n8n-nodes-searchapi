@@ -11,7 +11,10 @@ export class SearchApi implements ICredentialType {
 	displayName = 'SearchApi API';
 
 	documentationUrl = 'https://www.searchapi.io/docs/google';
-	icon: Icon = 'file:../nodes/SearchApi/searchApi.svg';
+	icon: Icon = {
+		light: 'file:../nodes/SearchApi/searchApi.light.svg',
+		dark: 'file:../nodes/SearchApi/searchApi.dark.svg',
+	};
 	properties: INodeProperties[] = [
 		{
 			displayName: 'API Key',

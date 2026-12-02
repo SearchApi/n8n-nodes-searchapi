@@ -8,7 +8,7 @@ const displayOptions = {
 };
 
 const resource: INodePropertyOptions = {
-  name: 'Duckduckgo',
+  name: 'DuckDuckGo',
   value: 'duckduckgo'
 };
 
