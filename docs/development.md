@@ -1,4 +1,4 @@
-# n8n-nodes-searchapi
+# Development guide
 
 The SearchApi.io community node for n8n. One node (`nodes/SearchApi/SearchApi.node.ts`) with one action per SearchApi engine.
 

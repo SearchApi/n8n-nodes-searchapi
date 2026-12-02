@@ -81,5 +81,7 @@ Other useful commands:
 - `npm run lint` — run ESLint code quality checks
 - `npm run lint:fix` — auto-fix linting issues
 - `npm run check:enums` — validate shared enumerations (runs in CI)
+
+Adding or changing an engine? Read the [development guide](docs/development.md).
 - `npm run generate:labels` — regenerate `nodes/SearchApi/shared/labels.ts`
 - `npm run release` — bump version, update changelog, and publish to npm
