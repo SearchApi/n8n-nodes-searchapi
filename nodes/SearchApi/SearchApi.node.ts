@@ -165,11 +165,11 @@ export class SearchApi implements INodeType {
 		version: [1, 2],
 		defaultVersion: 2,
 		description:
-			'Access real-time search results from Google, Google Images, Google Maps, Google Shopping and more, plus AI answers with cited sources from Google AI Mode, ChatGPT, Gemini and Bing Copilot, and real estate listings from Zillow, Redfin and Realtor.com. Use this when you need current, up-to-date information, product searches, location data, property listings, or visual content that may not be available in your training data.',
+			"Search Google, Maps, Shopping, YouTube, jobs, flights, homes and more in real time. Get AI answers with cited sources from ChatGPT, Gemini and Google AI Mode. Use it for current info beyond your model's knowledge.",
 		subtitle: '={{ $parameter["operation"] === "search" ? $parameter["resource"] : $parameter["operation"] }}',
 		defaults: { name: 'SearchApi' },
 		codex: {
-			categories: ['Development', 'Communication', 'Utility'],
+			categories: ['Development', 'Marketing & Content', 'Communication', 'Utility'],
 			alias: SEARCH_ALIASES,
 		},
 		inputs: [NodeConnectionTypes.Main],
@@ -182,14 +182,6 @@ export class SearchApi implements INodeType {
 			url: '/search',
 			headers: { Accept: 'application/json' },
 		},
-		hints: [
-			{
-				message: "Hit SearchAPI's free 100-request quota? Check the Pricing page 📈",
-				type: 'info',
-				whenToDisplay: 'beforeExecution',
-				location: 'inputPane',
-			},
-		],
 		properties: PROPERTIES,
 	};
 }

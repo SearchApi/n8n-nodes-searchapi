@@ -2,12 +2,12 @@
 	"node": "@searchapi/n8n-nodes-searchapi.searchApi",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["Development", "Communication", "Utility"],
-	"alias": ["SERP", "Web Search", "Search Engine", "Google Search", "Google AI Mode", "Google AI Overview", "Rank Tracking", "Google Images", "Google News", "Google Jobs", "Google Maps", "Google Maps Reviews", "Google Shopping", "Google Flights", "Google Hotels", "Google Ads Transparency", "Bing", "Bing Copilot", "ChatGPT", "Gemini", "DuckDuckGo", "Yandex", "Reverse Image Search", "Baidu", "YouTube", "YouTube Transcript", "YouTube Comments", "TikTok", "Instagram", "Meta Ad Library", "Facebook Ads", "LinkedIn Ads", "Reddit Ads", "Ad Library", "Zillow", "Redfin", "Realtor", "Real Estate", "Homes", "Property"],
+	"categories": ["Development", "Marketing & Content", "Communication", "Utility"],
+	"alias": ["SERP", "Web Search", "Search Engine", "Google Search", "Google AI Mode", "Google AI Overview", "Rank Tracking", "Google Images", "Google News", "Google Jobs", "Google Maps", "Google Maps Reviews", "Google Shopping", "Google Flights", "Google Hotels", "Google Ads Transparency", "Bing", "Bing Copilot", "ChatGPT", "Gemini", "DuckDuckGo", "Yandex", "Reverse Image Search", "Baidu", "YouTube", "YouTube Transcript", "YouTube Comments", "TikTok", "Instagram", "Meta Ad Library", "Facebook Ads", "LinkedIn Ads", "Reddit Ads", "Ad Library", "Zillow", "Redfin", "Realtor", "Real Estate", "Homes", "Property", "SERP API", "SEO", "Scraper", "AI Search", "Local Business Search", "Reviews", "Price Tracking", "Flights", "Hotels", "Transcript"],
 	"resources": {
 		"credentialDocumentation": [
 			{
-				"url": "https://www.searchapi.io/"
+				"url": "https://www.searchapi.io/users/sign_up"
 			}
 		],
 		"primaryDocumentation": [
