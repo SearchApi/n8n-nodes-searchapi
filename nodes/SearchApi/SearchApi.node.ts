@@ -1,5 +1,8 @@
-import { INodeType, INodeTypeDescription, INodeProperties, INodePropertyOptions, IHttpRequestOptions, IExecuteSingleFunctions, NodeConnectionTypes } from 'n8n-workflow';
-import { google, google_images, google_maps, google_shopping, baidu, bing_news, google_rank_tracking, bing, google_maps_place, google_maps_reviews, google_maps_photos, google_maps_directions, google_ads_transparency_center, google_ads_transparency_center_advertiser_search, google_ads_transparency_center_ad_details, google_ads_advertiser_info, meta_ad_library, meta_ad_library_ad_details, meta_ad_library_page_info, meta_ad_library_page_search, youtube, youtube_video, youtube_channel, youtube_channel_videos, youtube_comments, youtube_transcripts, youtube_trends, google_shopping_autocomplete, google_shopping_filters, google_flights, google_flights_calendar, google_flights_location_search, google_hotels, google_hotels_property, google_hotels_autocomplete, google_news, google_jobs, tiktok_profile, instagram_profile, linkedin_ad_library, reddit_ad_library, tiktok_ads_library, tiktok_ads_library_advertiser_search, tiktok_ads_library_ad_details, yandex, yandex_reverse_image, duckduckgo, duckduckgo_light, duckduckgo_images, duckduckgo_videos, google_ai_mode, google_ai_overview, chatgpt, gemini, bing_copilot, zillow, redfin_search, realtor_search } from './engines';
+import { INodeType, INodeTypeDescription, INodeProperties, INodePropertyOptions, IHttpRequestOptions, IExecuteSingleFunctions, NodeConnectionTypes, UnexpectedError } from 'n8n-workflow';
+import * as engineModules from './engines';
+import { ENGINE_ACTIONS } from './shared/actions';
+import { ENGINE_GROUPS, EngineGroup, SEARCH_ALIASES } from './shared/groups';
+import { legacyCollections } from './shared/legacy';
 
 interface Engine {
 	resource: INodePropertyOptions;
@@ -7,7 +10,29 @@ interface Engine {
 	docsUrl: string;
 }
 
-const engines: Engine[] = [google, google_images, google_maps, google_shopping, baidu, bing_news, google_rank_tracking, bing, google_maps_place, google_maps_reviews, google_maps_photos, google_maps_directions, google_ads_transparency_center, google_ads_transparency_center_advertiser_search, google_ads_transparency_center_ad_details, google_ads_advertiser_info, meta_ad_library, meta_ad_library_ad_details, meta_ad_library_page_info, meta_ad_library_page_search, youtube, youtube_video, youtube_channel, youtube_channel_videos, youtube_comments, youtube_transcripts, youtube_trends, google_shopping_autocomplete, google_shopping_filters, google_flights, google_flights_calendar, google_flights_location_search, google_hotels, google_hotels_property, google_hotels_autocomplete, google_news, google_jobs, tiktok_profile, instagram_profile, linkedin_ad_library, reddit_ad_library, tiktok_ads_library, tiktok_ads_library_advertiser_search, tiktok_ads_library_ad_details, yandex, yandex_reverse_image, duckduckgo, duckduckgo_light, duckduckgo_images, duckduckgo_videos, google_ai_mode, google_ai_overview, chatgpt, gemini, bing_copilot, zillow, redfin_search, realtor_search];
+type Show = Record<string, Array<string | number>>;
+
+const engineByValue = new Map<string, Engine>(
+	Object.values(engineModules as Record<string, Engine>).map((engine) => [engine.resource.value as string, engine]),
+);
+
+// Every engine must be in exactly one group and have an action, and no group
+// value may match an engine value: n8n finds the action name by resource, so a
+// clash would make it read the v1 operation. Fail at load, not in the editor.
+function assertEngineCatalog() {
+	const grouped = ENGINE_GROUPS.flatMap((group) => group.engines);
+	const problems = [
+		...[...engineByValue.keys()].filter((value) => grouped.filter((g) => g === value).length !== 1).map((v) => `${v}: not in exactly one group`),
+		...grouped.filter((value) => !engineByValue.has(value)).map((v) => `${v}: grouped but not an engine`),
+		...grouped.filter((value) => !ENGINE_ACTIONS[value]).map((v) => `${v}: no action`),
+		...ENGINE_GROUPS.filter((group) => engineByValue.has(group.value)).map((g) => `${g.value}: group value matches an engine`),
+	];
+	if (problems.length) throw new UnexpectedError(`SearchApi engine catalog: ${problems.join(', ')}`);
+}
+assertEngineCatalog();
+
+// Engines in group order, so v1's resource list follows the same families.
+const engines: Engine[] = ENGINE_GROUPS.flatMap((group) => group.engines.map((value) => engineByValue.get(value)!));
 
 const AI_AGENT_PLACEHOLDER_STRINGS = ['undefined', 'null'];
 
@@ -28,17 +53,138 @@ async function stripEmptyQueryParams(this: IExecuteSingleFunctions, requestOptio
 	return requestOptions;
 }
 
+const SEND = { preSend: [stripEmptyQueryParams] };
+
+// A v2 operation option: calls the search endpoint with this engine.
+function engineOption(engine: string): INodePropertyOptions {
+	return {
+		name: engineByValue.get(engine)!.resource.name,
+		value: engine,
+		action: ENGINE_ACTIONS[engine].action,
+		description: ENGINE_ACTIONS[engine].description,
+		routing: { request: { qs: { engine } }, send: SEND },
+	};
+}
+
+function withShow(property: INodeProperties, show: Show, drop?: string): INodeProperties {
+	const kept = { ...property.displayOptions?.show };
+	if (drop) delete kept[drop];
+	return { ...property, displayOptions: { ...property.displayOptions, show: { ...kept, ...show } } };
+}
+
+function docsNotice(engine: Engine, show: Show): INodeProperties {
+	return {
+		displayName: `For all available parameters and detailed usage, see the <a href="${engine.docsUrl}" target="_blank">${engine.resource.name} API documentation</a>.`,
+		name: `${engine.resource.value}_docs_notice`,
+		type: 'notice',
+		default: '',
+		displayOptions: { show },
+	};
+}
+
+// Version 1: the resource is the engine and a single 'search' operation sends
+// it. Kept as is so saved workflows keep working.
+function versionOneProperties(): INodeProperties[] {
+	const v1 = { '@version': [1] };
+	return [
+		{
+			displayName: 'Resource',
+			name: 'resource',
+			type: 'options',
+			description: 'The search engine to use',
+			noDataExpression: true,
+			displayOptions: { show: v1 },
+			options: engines.map((engine) => engine.resource),
+			default: 'google',
+		},
+		// One operation for every engine, with no resource filter. n8n before the
+		// version-aware actions panel (the 1.x line) ignores '@version' and would list
+		// a per-engine v1 operation next to v2's, creating empty v1-style nodes.
+		{
+			displayName: 'Operation',
+			name: 'operation',
+			type: 'options',
+			noDataExpression: true,
+			displayOptions: { show: v1 },
+			options: [
+				{
+					name: 'Search',
+					value: 'search',
+					action: 'Search',
+					description: 'Run a search with the selected engine',
+					routing: { request: { qs: { engine: '={{ $parameter["resource"] }}' } }, send: SEND },
+				},
+			],
+			default: 'search',
+		},
+		...engines.map((engine) => docsNotice(engine, { ...v1, resource: [engine.resource.value as string] })),
+		...engines.flatMap((engine) => engine.properties.map((property) => withShow(property, v1))),
+		// Last, so a value saved by 2.0.4 wins over today's field default for the same query key.
+		...engines.flatMap((engine) =>
+			legacyCollections(engine.resource.value as string, engine.properties).map((property) =>
+				withShow(property, { ...v1, resource: [engine.resource.value as string] }),
+			),
+		),
+	];
+}
+
+const firstEngine = (group: EngineGroup): string => group.engines[0];
+
+// Version 2: the resource is an engine family (Google, Google Maps, YouTube...)
+// and the operation is the engine, so n8n lists the actions under a few headings.
+function versionTwoProperties(): INodeProperties[] {
+	const v2 = { '@version': [2] };
+	return [
+		{
+			displayName: 'Resource',
+			name: 'resource',
+			type: 'options',
+			noDataExpression: true,
+			displayOptions: { show: v2 },
+			options: ENGINE_GROUPS.map((group) => ({ name: group.name, value: group.value })),
+			default: 'googleSearch',
+		},
+		...ENGINE_GROUPS.map((group): INodeProperties => ({
+			displayName: 'Operation',
+			name: 'operation',
+			type: 'options',
+			noDataExpression: true,
+			displayOptions: { show: { ...v2, resource: [group.value] } },
+			options: group.engines.map(engineOption),
+			default: firstEngine(group),
+		})),
+		...engines.map((engine) => docsNotice(engine, { ...v2, operation: [engine.resource.value as string] })),
+		// Engine fields show for their engine: v1 keys them on resource, v2 on operation.
+		...engines.flatMap((engine) =>
+			engine.properties.map((property) => withShow(property, { ...v2, operation: [engine.resource.value as string] }, 'resource')),
+		),
+	];
+}
+
+// Built once: n8n can instantiate the node class more than once.
+const PROPERTIES: INodeProperties[] = [...versionOneProperties(), ...versionTwoProperties()];
+
 export class SearchApi implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'SearchApi',
 		name: 'searchApi',
-		icon: 'file:searchApi.svg',
+		icon: { light: 'file:searchApi.light.svg', dark: 'file:searchApi.dark.svg' },
 		group: ['output'],
-		version: 1,
+		version: [1, 2],
+		defaultVersion: 2,
 		description:
-			'Access real-time search results from Google, Google Images, Google Maps, Google Shopping and more, plus AI answers with cited sources from Google AI Mode, ChatGPT, Gemini and Bing Copilot, and real estate listings from Zillow, Redfin and Realtor.com. Use this when you need current, up-to-date information, product searches, location data, property listings, or visual content that may not be available in your training data.',
-		subtitle: '={{ $parameter["resource"] }}',
+			"Search Google, Maps, Shopping, YouTube, jobs, flights, homes and more in real time. Get AI answers with cited sources from ChatGPT, Gemini and Google AI Mode. Use it for current info beyond your model's knowledge.",
+		subtitle: '={{ $parameter["operation"] === "search" ? $parameter["resource"] : $parameter["operation"] }}',
 		defaults: { name: 'SearchApi' },
+		codex: {
+			categories: ['Development', 'Marketing & Content', 'Communication', 'Utility'],
+			alias: SEARCH_ALIASES,
+			// Setting codex here makes n8n skip SearchApi.node.json, so the links live here too.
+			resources: {
+				primaryDocumentation: [{ url: 'https://www.searchapi.io/docs/google' }],
+				credentialDocumentation: [{ url: 'https://www.searchapi.io/users/sign_up' }],
+			},
+		},
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
 		credentials: [{ name: 'searchApi', required: true }],
@@ -49,58 +195,6 @@ export class SearchApi implements INodeType {
 			url: '/search',
 			headers: { Accept: 'application/json' },
 		},
-		hints: [
-			{
-				message: "Hit SearchAPI's free 100-request quota? Check the Pricing page 📈",
-				type: 'info',
-				whenToDisplay: 'beforeExecution',
-				location: 'inputPane',
-			},
-		],
-		properties: [
-			{
-				displayName: 'Resource',
-				name: 'resource',
-				type: 'options',
-				description: 'The search engine to use',
-				noDataExpression: true,
-				options: engines.map((engine) => engine.resource),
-				// eslint-disable-next-line n8n-nodes-base/node-param-default-wrong-for-options
-				default: 'google', // We default to Google, but esling is not being able to detect that it is in the options.
-			},
-			{
-				displayName: 'Operation Name',
-				name: 'operation',
-				type: 'options',
-				noDataExpression: true,
-				options: [
-					{
-						name: 'Search',
-						value: 'search',
-						action: 'Search',
-						description: 'Search using the engine specified in the resource',
-						routing: {
-							request: {
-								qs: {
-									engine: '={{ $parameter["resource"] }}',
-								},
-							},
-							send: {
-								preSend: [stripEmptyQueryParams],
-							},
-						},
-					},
-				],
-				default: 'search',
-			},
-			...engines.map((engine): INodeProperties => ({
-				displayName: `For all available parameters and detailed usage, see the <a href="${engine.docsUrl}" target="_blank">${engine.resource.name} API documentation</a>.`,
-				name: `${engine.resource.value}_docs_notice`,
-				type: 'notice',
-				default: '',
-				displayOptions: { show: { resource: [engine.resource.value as string] } },
-			})),
-			...engines.flatMap((engine) => engine.properties),
-		],
+		properties: PROPERTIES,
 	};
 }

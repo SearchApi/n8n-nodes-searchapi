@@ -8,7 +8,7 @@ const displayOptions = {
 };
 
 const resource: INodePropertyOptions = {
-  name: 'Linkedin Ad Library',
+  name: 'LinkedIn Ad Library',
   value: 'linkedin_ad_library'
 };
 

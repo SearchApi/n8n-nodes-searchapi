@@ -8,7 +8,7 @@ const displayOptions = {
 };
 
 const resource: INodePropertyOptions = {
-  name: 'Tiktok Ads Library',
+  name: 'TikTok Ads Library',
   value: 'tiktok_ads_library'
 };
 

@@ -3,7 +3,9 @@
 
 # n8n-nodes-searchapi
 
-SearchApi is a fast, reliable SERP and data extraction API that focuses on performance, parsing quality, and competitive pricing. We offer realtime structured data from many different sources like Google, Bing, Amazon and others...
+Search Google, Maps, Shopping, YouTube, jobs, flights, homes and more in real time, right from n8n. Get AI answers with cited sources from ChatGPT, Gemini and Google AI Mode. Works in regular workflows and as a tool for AI agents.
+
+New accounts get 100 free requests. No credit card required.
 
 - [Installation](#installation)
 - [Operations](#operations)
@@ -24,30 +26,24 @@ Need a specific version, or installing on a restricted/headless instance? Go to 
 
 ## Operations
 
-The node supports one main operation: `Search`. You can use it to search from all of the supported engines.
+Every engine is its own action, such as **Search Google**, **Get Google Maps reviews** or **Ask ChatGPT**. In the n8n actions panel they are grouped by family: Google, Google Maps, Google Shopping, Google Flights & Hotels, Google Ads Transparency, Bing, ChatGPT & Gemini, DuckDuckGo, Yandex, Baidu, YouTube, TikTok, Meta Ad Library, Instagram, LinkedIn, Reddit and Real Estate (Zillow, Redfin, Realtor.com).
+
+<img src="images/actions.png" width="320" alt="SearchApi actions in n8n">
 
 ## Credentials
 
-1. Sign up at **[SearchApi.io](https://www.searchapi.io/)** and copy your **API Key**.
+1. [Sign up at SearchApi.io](https://www.searchapi.io/users/sign_up) (100 free requests) and copy your **API Key**.
 2. In n8n go to **Credentials → + New Credential → SearchApi**.
 3. Paste the key and save.\
    The new credential will now appear in the node’s **Credential** dropdown.
 
-## Usage
-
-### Credentials
-
-1. Go to **Credentials → + New Credential → SearchApi**.
-2. Paste the **API Key**.
-3. Click **Save**.
-
 ![Credentials](images/credentials.png)
 
-### Search
+## Usage
 
 1. Create a SearchApi credential in n8n.
 2. Go to the **SearchApi** node and select your **Credential**.
-3. Select the **Engine** you want to use.
+3. Select the **Resource** (engine family) and the **Operation** (engine) you want to use.
 4. Enter the parameters for the engine. After selection, you will see the parameters for the engine. There are also optional parameters that you can use to further refine your search.
 5. Click **Execute** to receive the response as JSON.
 
@@ -55,7 +51,7 @@ The node supports one main operation: `Search`. You can use it to search from al
 
 ## Resources
 
-- **SearchApi.io documentation** – [https://www.searchapi.io/](https://www.searchapi.io/docs/google)
+- **SearchApi.io documentation** – [https://www.searchapi.io/docs/google](https://www.searchapi.io/docs/google)
 - **n8n Community Nodes Documentation** – [https://docs.n8n.io/integrations/#community-nodes](https://docs.n8n.io/integrations/#community-nodes)
 - **n8n Community Forum** – [https://community.n8n.io](https://community.n8n.io)
 
@@ -87,3 +83,5 @@ Other useful commands:
 - `npm run check:enums` — validate shared enumerations (runs in CI)
 - `npm run generate:labels` — regenerate `nodes/SearchApi/shared/labels.ts`
 - `npm run release` — bump version, update changelog, and publish to npm
+
+Adding or changing an engine? Read the [development guide](docs/development.md).
