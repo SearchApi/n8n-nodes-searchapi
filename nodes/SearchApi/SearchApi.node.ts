@@ -55,14 +55,14 @@ async function stripEmptyQueryParams(this: IExecuteSingleFunctions, requestOptio
 
 const SEND = { preSend: [stripEmptyQueryParams] };
 
-// An operation option that calls the search endpoint with the given engine.
-function searchOption(name: string, value: string, engine: string, engineValue: string): INodePropertyOptions {
+// A v2 operation option: calls the search endpoint with this engine.
+function engineOption(engine: string): INodePropertyOptions {
 	return {
-		name,
-		value,
+		name: engineByValue.get(engine)!.resource.name,
+		value: engine,
 		action: ENGINE_ACTIONS[engine].action,
 		description: ENGINE_ACTIONS[engine].description,
-		routing: { request: { qs: { engine: engineValue } }, send: SEND },
+		routing: { request: { qs: { engine } }, send: SEND },
 	};
 }
 
@@ -82,8 +82,8 @@ function docsNotice(engine: Engine, show: Show): INodeProperties {
 	};
 }
 
-// Version 1: the resource is the engine and every engine has one 'search'
-// operation. Kept as is so saved workflows keep working.
+// Version 1: the resource is the engine and a single 'search' operation sends
+// it. Kept as is so saved workflows keep working.
 function versionOneProperties(): INodeProperties[] {
 	const v1 = { '@version': [1] };
 	return [
@@ -97,18 +97,26 @@ function versionOneProperties(): INodeProperties[] {
 			options: engines.map((engine) => engine.resource),
 			default: 'google',
 		},
-		...engines.map((engine): INodeProperties => {
-			const value = engine.resource.value as string;
-			return {
-				displayName: 'Operation',
-				name: 'operation',
-				type: 'options',
-				noDataExpression: true,
-				displayOptions: { show: { ...v1, resource: [value] } },
-				options: [searchOption('Search', 'search', value, '={{ $parameter["resource"] }}')],
-				default: 'search',
-			};
-		}),
+		// One operation for every engine, with no resource filter. n8n before the
+		// version-aware actions panel (the 1.x line) ignores '@version' and would list
+		// a per-engine v1 operation next to v2's, creating empty v1-style nodes.
+		{
+			displayName: 'Operation',
+			name: 'operation',
+			type: 'options',
+			noDataExpression: true,
+			displayOptions: { show: v1 },
+			options: [
+				{
+					name: 'Search',
+					value: 'search',
+					action: 'Search',
+					description: 'Run a search with the selected engine',
+					routing: { request: { qs: { engine: '={{ $parameter["resource"] }}' } }, send: SEND },
+				},
+			],
+			default: 'search',
+		},
 		...engines.map((engine) => docsNotice(engine, { ...v1, resource: [engine.resource.value as string] })),
 		...engines.flatMap((engine) => engine.properties.map((property) => withShow(property, v1))),
 		// Last, so a value saved by 2.0.4 wins over today's field default for the same query key.
@@ -142,7 +150,7 @@ function versionTwoProperties(): INodeProperties[] {
 			type: 'options',
 			noDataExpression: true,
 			displayOptions: { show: { ...v2, resource: [group.value] } },
-			options: group.engines.map((value) => searchOption(engineByValue.get(value)!.resource.name, value, value, value)),
+			options: group.engines.map(engineOption),
 			default: firstEngine(group),
 		})),
 		...engines.map((engine) => docsNotice(engine, { ...v2, operation: [engine.resource.value as string] })),
@@ -171,6 +179,11 @@ export class SearchApi implements INodeType {
 		codex: {
 			categories: ['Development', 'Marketing & Content', 'Communication', 'Utility'],
 			alias: SEARCH_ALIASES,
+			// Setting codex here makes n8n skip SearchApi.node.json, so the links live here too.
+			resources: {
+				primaryDocumentation: [{ url: 'https://www.searchapi.io/docs/google' }],
+				credentialDocumentation: [{ url: 'https://www.searchapi.io/users/sign_up' }],
+			},
 		},
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],

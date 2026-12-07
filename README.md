@@ -28,7 +28,7 @@ Need a specific version, or installing on a restricted/headless instance? Go to 
 
 Every engine is its own action, such as **Search Google**, **Get Google Maps reviews** or **Ask ChatGPT**. In the n8n actions panel they are grouped by family: Google, Google Maps, Google Shopping, Google Flights & Hotels, Google Ads Transparency, Bing, ChatGPT & Gemini, DuckDuckGo, Yandex, Baidu, YouTube, TikTok, Meta Ad Library, Instagram, LinkedIn, Reddit and Real Estate (Zillow, Redfin, Realtor.com).
 
-<img src="https://raw.githubusercontent.com/SearchApi/n8n-nodes-searchapi/pr-assets/pr-23/after-actions-light.png" width="320" alt="SearchApi actions in n8n">
+<img src="images/actions.png" width="320" alt="SearchApi actions in n8n">
 
 ## Credentials
 
@@ -81,7 +81,7 @@ Other useful commands:
 - `npm run lint` — run ESLint code quality checks
 - `npm run lint:fix` — auto-fix linting issues
 - `npm run check:enums` — validate shared enumerations (runs in CI)
-
-Adding or changing an engine? Read the [development guide](docs/development.md).
 - `npm run generate:labels` — regenerate `nodes/SearchApi/shared/labels.ts`
 - `npm run release` — bump version, update changelog, and publish to npm
+
+Adding or changing an engine? Read the [development guide](docs/development.md).

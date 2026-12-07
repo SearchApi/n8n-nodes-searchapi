@@ -40,3 +40,5 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Load the built node
+        run: node -e "require('./dist/nodes/SearchApi/SearchApi.node.js')"
