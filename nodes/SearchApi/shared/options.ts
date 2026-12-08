@@ -17,7 +17,9 @@ const LABELS: Record<Kind, Record<string, string>> = {
 };
 
 function normalize(kind: Kind, value: string): string {
-  return kind === 'language' ? value.replace(/^lang_/, '').toLowerCase() : value.toLowerCase();
+  return kind === 'language'
+    ? value.replace(/^lang_/, '').replace(/_/g, '-').toLowerCase()
+    : value.toLowerCase();
 }
 
 function sentinelLabel(value: string): string | undefined {
@@ -26,7 +28,7 @@ function sentinelLabel(value: string): string | undefined {
 }
 
 function label(kind: Kind, value: string): string {
-  if (kind !== 'currency') {
+  if (kind !== 'currency' || value === '') {
     const sentinel = sentinelLabel(value);
     if (sentinel !== undefined) return sentinel;
   }

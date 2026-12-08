@@ -86,4 +86,9 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	zillow: { action: 'Search Zillow', description: 'Get Zillow home listings for a location, with prices and details' },
 	redfin_search: { action: 'Search Redfin', description: 'Get Redfin home listings for a location, with prices and details' },
 	realtor_search: { action: 'Search Realtor.com', description: 'Get Realtor.com home listings for a location, with prices and details' },
+
+	// Amazon
+	amazon_search: { action: 'Search Amazon', description: 'Search Amazon products by keyword, category or seller, with prices and ratings' },
+	amazon_product: { action: 'Get an Amazon product', description: 'Get full product details, pricing, variants and reviews for an Amazon ASIN' },
+	amazon_offers: { action: 'Get Amazon offers', description: 'Get seller offers, conditions and shipping options for an Amazon ASIN' },
 };
