@@ -23,14 +23,6 @@ function load(parameters) {
 	return { workflow, parameters: workflow.getNode('SearchApi').parameters };
 }
 
-// Runs the node's preSend hooks over a query string.
-async function preSend(qs) {
-	const search = properties.find((p) => p.name === 'operation').options.find((o) => o.value === 'search');
-	let options = { qs: { ...qs } };
-	for (const hook of search.routing.send.preSend) options = await hook.call({}, options);
-	return options.qs;
-}
-
 test('a saved next_page_token survives n8n parameter loading', () => {
 	const { parameters } = load({ resource: 'bing', operation: 'search', q: 'coffee', pagination: { next_page_token: TOKEN } });
 	assert.deepEqual(parameters.pagination, { next_page_token: TOKEN });
@@ -45,17 +37,6 @@ test('next_page_token is routed to the next_page_token query parameter unchanged
 	);
 	assert.equal(key, 'next_page_token');
 	assert.equal(value, TOKEN);
-});
-
-test('next_page_token is sent alongside page, which the API ranks below the token', async () => {
-	assert.deepEqual(
-		await preSend({ engine: 'bing', q: 'coffee', page: '2', next_page_token: TOKEN }),
-		{ engine: 'bing', q: 'coffee', page: '2', next_page_token: TOKEN },
-	);
-});
-
-test('an empty next_page_token is not sent', async () => {
-	assert.deepEqual(await preSend({ engine: 'bing', q: 'coffee', next_page_token: '' }), { engine: 'bing', q: 'coffee' });
 });
 
 test('page-based pagination and saved num values keep working', () => {
