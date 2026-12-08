@@ -24,7 +24,8 @@
     "check:enums": "node scripts/check-enums.mjs",
     "generate:labels": "node scripts/generate-labels.mjs",
     "release": "n8n-node release",
-    "prepublishOnly": "n8n-node prerelease"
+    "prepublishOnly": "n8n-node prerelease",
+    "test": "node --test"
   },
   "files": [
     "dist"
