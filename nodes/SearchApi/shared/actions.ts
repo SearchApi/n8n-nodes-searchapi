@@ -34,6 +34,9 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	bing_news: { action: 'Search Bing News', description: 'Get news articles from Bing News' },
 	google_jobs: { action: 'Search Google Jobs', description: 'Get job listings for a query and location' },
 
+	// Academic
+	google_scholar: { action: 'Search Google Scholar', description: 'Get academic papers with their citations, versions and US case law for a query' },
+
 	// Maps and places
 	google_maps: { action: 'Search Google Maps', description: 'Find businesses and places for a query and location' },
 	google_maps_place: { action: 'Get a Google Maps place', description: 'Get details for one place, such as address, hours and rating' },

@@ -34,6 +34,7 @@ export { google_hotels } from './google_hotels';
 export { google_hotels_property } from './google_hotels_property';
 export { google_hotels_autocomplete } from './google_hotels_autocomplete';
 export { google_news } from './google_news';
+export { google_scholar } from './google_scholar';
 export { google_jobs } from './google_jobs';
 export { tiktok_profile } from './tiktok_profile';
 export { instagram_profile } from './instagram_profile';
