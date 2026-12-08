@@ -125,36 +125,40 @@ test('year filters left at 0 are dropped instead of narrowing the search', async
 	}
 });
 
+// All 16 parameters at once, so a renamed or missing query key fails here.
+const EVERY_PARAMETER = {
+	q: 'crispr',
+	cites: '1',
+	cluster: '2',
+	localization: { hl: 'de', lr: 'lang_de' },
+	filters: { as_vis: '1', filter: '0', as_sdt: '7', as_rr: '1', source: 'nature' },
+	date_and_sorting: { as_ylo: 2020, as_yhi: 2024, scisbd: '2' },
+	pagination: { page: 2, num: 20 },
+	zero_data_retention: { zero_retention: true },
+};
+
 test('every parameter routes to the query key the API documents', async () => {
-	const qs = await requestQs(SHAPES[2]({
-		q: 'crispr',
-		cites: '1',
-		cluster: '2',
-		localization: { hl: 'de', lr: 'lang_de' },
-		filters: { as_vis: '1', filter: '0', as_sdt: '7', as_rr: '1', source: 'nature' },
-		date_and_sorting: { as_ylo: 2020, as_yhi: 2024, scisbd: '2' },
-		pagination: { page: 2, num: 20 },
-		zero_data_retention: { zero_retention: true },
-	}));
-	assert.deepEqual(qs, {
-		engine: 'google_scholar',
-		q: 'crispr',
-		cites: '1',
-		cluster: '2',
-		hl: 'de',
-		lr: 'lang_de',
-		as_vis: '1',
-		filter: '0',
-		as_sdt: '7',
-		as_rr: '1',
-		source: 'nature',
-		as_ylo: 2020,
-		as_yhi: 2024,
-		scisbd: '2',
-		page: 2,
-		num: 20,
-		zero_retention: true,
-	});
+	for (const version of [1, 2]) {
+		assert.deepEqual(await requestQs(SHAPES[version](EVERY_PARAMETER)), {
+			engine: 'google_scholar',
+			q: 'crispr',
+			cites: '1',
+			cluster: '2',
+			hl: 'de',
+			lr: 'lang_de',
+			as_vis: '1',
+			filter: '0',
+			as_sdt: '7',
+			as_rr: '1',
+			source: 'nature',
+			as_ylo: 2020,
+			as_yhi: 2024,
+			scisbd: '2',
+			page: 2,
+			num: 20,
+			zero_retention: true,
+		}, `version ${version} builds a different request`);
+	}
 });
 
 test('both node versions build the same request', async () => {
