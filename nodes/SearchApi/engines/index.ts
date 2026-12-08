@@ -56,3 +56,6 @@ export { bing_copilot } from './bing_copilot';
 export { zillow } from './zillow';
 export { redfin_search } from './redfin_search';
 export { realtor_search } from './realtor_search';
+export { amazon_search } from './amazon_search';
+export { amazon_product } from './amazon_product';
+export { amazon_offers } from './amazon_offers';
