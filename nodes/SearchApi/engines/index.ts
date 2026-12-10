@@ -56,3 +56,7 @@ export { bing_copilot } from './bing_copilot';
 export { zillow } from './zillow';
 export { redfin_search } from './redfin_search';
 export { realtor_search } from './realtor_search';
+export { google_trends } from './google_trends';
+export { google_trends_trending_now } from './google_trends_trending_now';
+export { google_trends_trending_now_news } from './google_trends_trending_now_news';
+export { google_trends_autocomplete } from './google_trends_autocomplete';
