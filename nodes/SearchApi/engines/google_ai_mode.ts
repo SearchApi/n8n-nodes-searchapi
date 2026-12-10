@@ -18,7 +18,7 @@ const properties: INodeProperties[] = [
     name: 'q',
     type: 'string',
     default: '',
-    description: 'Search query. Required unless the Image URL parameter is provided. Cannot exceed 8193 characters, matching Google\'s own search input field limit.',
+    description: 'Search query. Required unless the Image URL parameter is provided. Cannot exceed 8193 characters, matching Google\'s own search input field limit. With an Image URL, the limit is lower for non-Latin text such as Chinese or Russian.',
     displayOptions,
     routing: {
       request: {
@@ -124,16 +124,16 @@ const properties: INodeProperties[] = [
         name: 'hl',
         type: 'options',
         options: languageOptions([
-          'af', 'ak', 'sq', 'am', 'ar', 'hy', 'az', 'eu', 'be', 'bem', 'bn', 'bh', 'xx-bork', 'bs', 'br', 'bg',
-          'my', 'km', 'ca', 'chr', 'ny', 'zh-cn', 'zh-tw', 'co', 'hr', 'cs', 'da', 'nl', 'xx-elmer', 'en',
-          'eo', 'et', 'ee', 'fo', 'tl', 'fi', 'fr', 'fy', 'gaa', 'gl', 'ka', 'de', 'el', 'kl', 'gn', 'gu',
-          'xx-hacker', 'ht', 'ha', 'haw', 'iw', 'hi', 'hu', 'is', 'ig', 'id', 'ia', 'ga', 'it', 'ja', 'jw',
-          'kn', 'kk', 'rw', 'rn', 'xx-klingon', 'kg', 'ko', 'kri', 'ku', 'ckb', 'ky', 'lo', 'la', 'lv', 'ln',
-          'lt', 'loz', 'lg', 'ach', 'mk', 'mg', 'ms', 'ml', 'mv', 'mt', 'mi', 'mr', 'mfe', 'mo', 'mn', 'sr-me',
-          'ne', 'pcm', 'nso', 'no', 'nn', 'oc', 'or', 'om', 'ps', 'fa', 'xx-pirate', 'pl', 'pt', 'pt-br',
-          'pt-pt', 'pa', 'qu', 'ro', 'rm', 'nyn', 'ru', 'gd', 'sr', 'sh', 'st', 'tn', 'crs', 'sn', 'sd', 'si',
-          'sk', 'sl', 'so', 'es', 'es-419', 'su', 'sw', 'sv', 'tg', 'ta', 'tt', 'te', 'th', 'ti', 'to', 'lua',
-          'tum', 'tr', 'tk', 'tw', 'ug', 'uk', 'ur', 'uz', 'vu', 'vi', 'cy', 'wo', 'xh', 'yi', 'yo', 'zu',
+          'af', 'ak', 'sq', 'am', 'ar', 'hy', 'az', 'ban', 'eu', 'be', 'bem', 'bn', 'bs', 'br', 'bg', 'km',
+          'ca', 'ceb', 'chr', 'ny', 'zh-cn', 'zh-tw', 'co', 'hr', 'cs', 'da', 'nl', 'en', 'eo', 'et', 'ee', 'fo',
+          'fil', 'tl', 'fi', 'fr', 'fy', 'gaa', 'gl', 'ka', 'de', 'el', 'gn', 'gu', 'ht', 'ha', 'haw', 'iw', 'hi',
+          'hu', 'is', 'ig', 'id', 'ia', 'ga', 'it', 'ja', 'jw', 'kn', 'kk', 'rw', 'rn', 'kg', 'ko', 'kri', 'ku',
+          'ckb', 'ky', 'lo', 'la', 'lv', 'ln', 'lt', 'loz', 'lg', 'ach', 'mk', 'mg', 'my', 'ms', 'ml', 'mt', 'mi',
+          'mr', 'mfe', 'mo', 'mn', 'sr-me', 'ne', 'pcm', 'nso', 'no', 'nn', 'oc', 'or', 'om', 'ps', 'fa', 'pl',
+          'pt', 'pt-br', 'pt-pt', 'pa', 'qu', 'ro', 'rm', 'nyn', 'ru', 'gd', 'sr', 'sr-latn', 'sh', 'st', 'tn',
+          'crs', 'sn', 'sd', 'si', 'sk', 'sl', 'so', 'es', 'es-419', 'su', 'sw', 'sv', 'tg', 'ta', 'tt', 'te', 'th',
+          'ti', 'to', 'lua', 'tum', 'tr', 'tk', 'tw', 'ug', 'uk', 'ur', 'uz', 'vi', 'cy', 'wo', 'xh', 'yi', 'yo',
+          'zu',
         ]),
         default: 'en',
         description: 'Defines the interface language of the search. Defaults to en.',
@@ -141,6 +141,31 @@ const properties: INodeProperties[] = [
           request: {
             qs: {
               hl: '={{$value}}',
+            },
+          },
+        },
+      }
+    ],
+    displayOptions,
+  },
+  {
+    displayName: 'Pagination',
+    name: 'pagination',
+    type: 'collection',
+    placeholder: 'Add Pagination',
+    default: {},
+    options: [
+      {
+        displayName: 'Conversation Token',
+        name: 'conversation_token',
+        type: 'string',
+        typeOptions: { password: true },
+        default: '',
+        description: 'Continues an existing AI Mode conversation. Set it to the conversation token returned in the pagination of a previous response, and send your follow-up question in the Search Query parameter.',
+        routing: {
+          request: {
+            qs: {
+              conversation_token: '={{$value}}',
             },
           },
         },
