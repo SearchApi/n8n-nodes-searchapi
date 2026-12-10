@@ -40,6 +40,15 @@ async function stripEmptyQueryParams(this: IExecuteSingleFunctions, requestOptio
 	if (requestOptions.qs) {
 		for (const key of Object.keys(requestOptions.qs)) {
 			const rawValue = requestOptions.qs[key];
+			// A literal search query can have the same text as an agent placeholder.
+			if (
+				key === 'q' &&
+				typeof rawValue === 'string' &&
+				AI_AGENT_PLACEHOLDER_STRINGS.includes(rawValue) &&
+				this.getNode().parameters.q === rawValue
+			) {
+				continue;
+			}
 			const value = Array.isArray(rawValue)
 				? rawValue.filter((v) => v !== '' && v != null && !AI_AGENT_PLACEHOLDER_STRINGS.includes(v as string)).join(',')
 				: rawValue;
