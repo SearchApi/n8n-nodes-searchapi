@@ -63,6 +63,12 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	youtube_transcripts: { action: 'Get a YouTube transcript', description: 'Get the transcript of a video' },
 	youtube_trends: { action: 'Get YouTube trends', description: 'Get trending videos' },
 
+	// Trends
+	google_trends: { action: 'Get Google Trends data', description: 'Get interest over time or by region, or related queries and topics, for search terms' },
+	google_trends_trending_now: { action: 'Get trending searches', description: 'Get the searches trending now on Google in a country' },
+	google_trends_trending_now_news: { action: 'Get news for a trending search', description: 'Get the news articles of a trending search from its news token' },
+	google_trends_autocomplete: { action: 'Get Google Trends suggestions', description: 'Get the topics and search terms Google Trends suggests for a query' },
+
 	// Social profiles
 	instagram_profile: { action: 'Get an Instagram profile', description: 'Get details for one Instagram profile' },
 	tiktok_profile: { action: 'Get a TikTok profile', description: 'Get details for one TikTok profile' },

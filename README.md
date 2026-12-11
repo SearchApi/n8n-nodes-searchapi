@@ -26,7 +26,7 @@ Need a specific version, or installing on a restricted/headless instance? Go to 
 
 ## Operations
 
-Every engine is its own action, such as **Search Google**, **Get Google Maps reviews** or **Ask ChatGPT**. In the n8n actions panel they are grouped by family: Google, Google Maps, Google Shopping, Google Flights & Hotels, Google Ads Transparency, Bing, ChatGPT & Gemini, DuckDuckGo, Yandex, Baidu, YouTube, TikTok, Meta Ad Library, Instagram, LinkedIn, Reddit and Real Estate (Zillow, Redfin, Realtor.com).
+Every engine is its own action, such as **Search Google**, **Get Google Maps reviews** or **Ask ChatGPT**. In the n8n actions panel they are grouped by family: Google, Google Maps, Google Shopping, Google Flights & Hotels, Google Ads Transparency, Google Trends, Bing, ChatGPT & Gemini, DuckDuckGo, Yandex, Baidu, YouTube, TikTok, Meta Ad Library, Instagram, LinkedIn, Reddit and Real Estate (Zillow, Redfin, Realtor.com).
 
 <img src="images/actions.png" width="320" alt="SearchApi actions in n8n">
 
