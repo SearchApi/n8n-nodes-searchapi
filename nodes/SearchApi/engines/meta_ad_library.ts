@@ -292,7 +292,7 @@ const properties: INodeProperties[] = [
         type: 'string',
         typeOptions: { password: true },
         default: '',
-        description: 'A token for fetching the next set of results. You can obtain this token from the next_page_token field in the previous response. Note: Tokens can grow large (8KB+) after several pages. If you encounter 413 or 414 errors, use a POST request with the token in the JSON body instead of the URL query string.',
+        description: 'A token for fetching the next set of results. You can obtain this token from the next_page_token field in the previous response. The node sends requests with a token as JSON via POST to avoid URL length limits.',
         routing: {
           request: {
             qs: {
