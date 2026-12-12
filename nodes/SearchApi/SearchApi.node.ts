@@ -53,7 +53,20 @@ async function stripEmptyQueryParams(this: IExecuteSingleFunctions, requestOptio
 	return requestOptions;
 }
 
-const SEND = { preSend: [stripEmptyQueryParams] };
+// These engines document POST for continuation tokens that can outgrow URL limits.
+// Send the cleaned search parameters together, without retrying a billable request.
+async function postTokenPage(this: IExecuteSingleFunctions, requestOptions: IHttpRequestOptions): Promise<IHttpRequestOptions> {
+	const { qs } = requestOptions;
+	if (qs?.next_page_token && (qs.engine === 'youtube_channel_videos' || qs.engine === 'meta_ad_library')) {
+		requestOptions.method = 'POST';
+		requestOptions.headers = { ...requestOptions.headers, 'Content-Type': 'application/json' };
+		requestOptions.body = qs;
+		delete requestOptions.qs;
+	}
+	return requestOptions;
+}
+
+const SEND = { preSend: [stripEmptyQueryParams, postTokenPage] };
 
 // A v2 operation option: calls the search endpoint with this engine.
 function engineOption(engine: string): INodePropertyOptions {
