@@ -35,3 +35,13 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      # The checks below catch what n8n's Creator Portal review has sent back before.
+      - name: Check codex file
+        run: npm run check:codex
+
+      - name: Check docs links
+        run: npm run check:links
+
+      - name: Run n8n scanner (0 errors, 0 warnings)
+        run: npm run check:scan
