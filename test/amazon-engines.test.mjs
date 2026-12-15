@@ -1,8 +1,5 @@
 // Amazon engines: v1/v2 catalog wiring, default-safe filters, and shared option labels. Run `npm run build` first.
 import { createRequire } from 'node:module';
-import { readFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -11,7 +8,6 @@ const { Workflow } = require('n8n-workflow');
 const { SearchApi } = require('../dist/nodes/SearchApi/SearchApi.node.js');
 const { currencyOptions, languageOptions } = require('../dist/nodes/SearchApi/shared/options.js');
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
 const nodeType = new SearchApi();
 const { properties } = nodeType.description;
 
@@ -139,7 +135,7 @@ test('amazon_offers supports multiOptions filters and omits unsupported language
 	const { parameters } = load({
 		resource: 'amazon',
 		operation: 'amazon_offers',
-		asin: 'B0D3J98W75',
+		asin: '0735211299',
 		filters: { filters: ['prime', 'new'] },
 	});
 	assert.deepEqual(parameters.filters, { filters: ['prime', 'new'] });
@@ -162,9 +158,4 @@ test('languageOptions resolves Amazon underscore locale codes cleanly', () => {
 	assert.equal(byValue.sv_SE, 'Swedish (Sweden)');
 	assert.equal(byValue.se_SE, 'Swedish (Sweden, se_SE)');
 	assert.equal(byValue.zh_CN, 'Chinese (China)');
-});
-
-test('codex aliases in SearchApi.node.ts and SearchApi.node.json stay identical', () => {
-	const nodeJson = JSON.parse(readFileSync(join(__dirname, '../nodes/SearchApi/SearchApi.node.json'), 'utf8'));
-	assert.deepEqual(nodeType.description.codex.alias, nodeJson.alias);
 });

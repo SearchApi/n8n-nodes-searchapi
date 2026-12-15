@@ -107,7 +107,7 @@ const properties: INodeProperties[] = [
         ]),
         default: '',
         description:
-          'ISO 4217 currency code for displayed prices. Follows the domain or delivery location by default. Each domain accepts its own currency plus supported international currencies.',
+          'ISO 4217 currency code for displayed prices. Only amazon.com, amazon.ae, amazon.co.jp, amazon.co.uk, amazon.com.au, amazon.de, amazon.es, amazon.fr and amazon.it convert prices, each with its own list (https://www.searchapi.io/docs/parameters/amazon/currency). On amazon.com, set a Delivery Country other than us or br first.',
         routing: {
           request: {
             qs: {

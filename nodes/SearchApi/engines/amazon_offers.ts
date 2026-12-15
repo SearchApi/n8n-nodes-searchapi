@@ -19,7 +19,7 @@ const properties: INodeProperties[] = [
     type: 'string',
     required: true,
     default: '',
-    placeholder: 'B0D3J98W75',
+    placeholder: '0735211299',
     description:
       'Amazon Standard Identification Number (10-character alphanumeric identifier) for the product to retrieve offers for',
     displayOptions,
