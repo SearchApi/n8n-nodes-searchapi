@@ -80,7 +80,6 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	meta_ad_library_page_info: { action: 'Get a Meta advertiser page', description: 'Get details for a Facebook page that runs ads' },
 	meta_ad_library_page_search: { action: 'Search Meta advertiser pages', description: 'Find Facebook pages that run ads' },
 	linkedin_ad_library: { action: 'Search LinkedIn ads', description: 'Find ads in the LinkedIn Ad Library' },
-	reddit_ad_library: { action: 'Search Reddit ads', description: 'Find ads in the Reddit Ad Library' },
 	tiktok_ads_library: { action: 'Search TikTok ads', description: 'Find ads in the TikTok Ads Library' },
 	tiktok_ads_library_advertiser_search: { action: 'Search TikTok advertisers', description: 'Find advertisers in the TikTok Ads Library' },
 	tiktok_ads_library_ad_details: { action: 'Get a TikTok ad', description: 'Get details for one ad in the TikTok Ads Library' },
