@@ -17,11 +17,13 @@ const OVERRIDES = {
 };
 
 export function normalize(kind, value) {
-  return kind === 'language' ? value.replace(/^lang_/, '').toLowerCase() : value.toLowerCase();
+  return kind === 'language'
+    ? value.replace(/^lang_/, '').replace(/_/g, '-').toLowerCase()
+    : value.toLowerCase();
 }
 
 export function isSentinel(kind, value) {
-  return kind !== 'currency' && sentinelLabel(value) !== undefined;
+  return (kind !== 'currency' || value === '') && sentinelLabel(value) !== undefined;
 }
 
 function sentinelLabel(value) {
@@ -30,7 +32,9 @@ function sentinelLabel(value) {
 }
 
 export function resolve(kind, value) {
-  if (kind !== 'currency' && sentinelLabel(value) !== undefined) return sentinelLabel(value);
+  if ((kind !== 'currency' || value === '') && sentinelLabel(value) !== undefined) {
+    return sentinelLabel(value);
+  }
   const code = normalize(kind, value);
   const override = OVERRIDES[kind][code];
   if (override) return override;
