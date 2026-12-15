@@ -161,7 +161,7 @@ const properties: INodeProperties[] = [
         type: 'string',
         typeOptions: { password: true },
         default: '',
-        description: 'Continues an existing AI Mode conversation. Set it to the conversation token returned in the pagination of a previous response, and send your follow-up question in the Search Query parameter.',
+        description: 'Continues an existing AI Mode conversation. Set it to the conversation token returned in the pagination of a previous response, and send your follow-up question in the Search Query parameter. Cannot be combined with Image URL. A conversation cannot be continued forever. Once it ends, the request returns an error, so start a new conversation without the token.',
         routing: {
           request: {
             qs: {

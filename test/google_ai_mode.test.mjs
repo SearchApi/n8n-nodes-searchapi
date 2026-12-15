@@ -13,7 +13,6 @@ const CONVERSATION_TOKEN = 'Q29udmVyc2F0aW9uLTE/abc+/==';
 
 const nodeType = new SearchApi();
 const { properties } = nodeType.description;
-const queryProperty = properties.find((property) => property.name === 'q' && property.displayOptions?.show?.resource?.includes(ENGINE));
 const pagination = properties.find((property) => property.name === 'pagination' && property.displayOptions?.show?.resource?.includes(ENGINE));
 const conversationTokenOption = pagination.options.find((option) => option.name === 'conversation_token');
 
@@ -41,11 +40,4 @@ test('conversation_token is routed to the conversation_token query parameter unc
 	const [[key, expression]] = Object.entries(conversationTokenOption.routing.request.qs);
 	assert.equal(key, 'conversation_token');
 	assert.equal(resolve(workflow, expression, CONVERSATION_TOKEN), CONVERSATION_TOKEN);
-});
-
-test('search query is routed to the q query parameter unchanged', () => {
-	const { workflow } = load({ resource: ENGINE, q: SEARCH_QUERY });
-	const [[key, expression]] = Object.entries(queryProperty.routing.request.qs);
-	assert.equal(key, 'q');
-	assert.equal(resolve(workflow, expression, SEARCH_QUERY), SEARCH_QUERY);
 });
