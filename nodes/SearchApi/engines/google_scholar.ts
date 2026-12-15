@@ -48,7 +48,7 @@ const properties: INodeProperties[] = [
     name: 'cluster',
     type: 'string',
     default: '',
-    description: 'Lists all versions of a given article, identified by its Google Scholar cluster ID. Take the value from inline_links.versions.cluster_id in an organic result. If a search query is also supplied, the query takes priority and this is ignored.',
+    description: 'Lists all versions of a given article, identified by its Google Scholar cluster ID. Take the value from inline_links.versions.cluster_id in an organic result. If a search query is also supplied, the query is ignored and this takes priority.',
     displayOptions,
     routing: {
       request: {
@@ -70,17 +70,16 @@ const properties: INodeProperties[] = [
         name: 'hl',
         type: 'options',
         options: languageOptions([
-
-          'af', 'ak', 'sq', 'am', 'ar', 'hy', 'az', 'eu', 'be', 'bem', 'bn', 'bh', 'xx-bork', 'bs', 'br', 'bg',
-          'my', 'km', 'ca', 'chr', 'ny', 'zh-cn', 'zh-tw', 'co', 'hr', 'cs', 'da', 'nl', 'xx-elmer', 'en',
-          'eo', 'et', 'ee', 'fo', 'tl', 'fi', 'fr', 'fy', 'gaa', 'gl', 'ka', 'de', 'el', 'kl', 'gn', 'gu',
-          'xx-hacker', 'ht', 'ha', 'haw', 'iw', 'hi', 'hu', 'is', 'ig', 'id', 'ia', 'ga', 'it', 'ja', 'jw',
-          'kn', 'kk', 'rw', 'rn', 'xx-klingon', 'kg', 'ko', 'kri', 'ku', 'ckb', 'ky', 'lo', 'la', 'lv', 'ln',
-          'lt', 'loz', 'lg', 'ach', 'mk', 'mg', 'ms', 'ml', 'mv', 'mt', 'mi', 'mr', 'mfe', 'mo', 'mn', 'sr-me',
-          'ne', 'pcm', 'nso', 'no', 'nn', 'oc', 'or', 'om', 'ps', 'fa', 'xx-pirate', 'pl', 'pt', 'pt-br',
-          'pt-pt', 'pa', 'qu', 'ro', 'rm', 'nyn', 'ru', 'gd', 'sr', 'sh', 'st', 'tn', 'crs', 'sn', 'sd', 'si',
-          'sk', 'sl', 'so', 'es', 'es-419', 'su', 'sw', 'sv', 'tg', 'ta', 'tt', 'te', 'th', 'ti', 'to', 'lua',
-          'tum', 'tr', 'tk', 'tw', 'ug', 'uk', 'ur', 'uz', 'vu', 'vi', 'cy', 'wo', 'xh', 'yi', 'yo', 'zu',
+          'af', 'ak', 'sq', 'am', 'ar', 'hy', 'az', 'ban', 'eu', 'be', 'bem', 'bn', 'bs', 'br', 'bg', 'km',
+          'ca', 'ceb', 'chr', 'ny', 'zh-cn', 'zh-tw', 'co', 'hr', 'cs', 'da', 'nl', 'en', 'eo', 'et', 'ee',
+          'fo', 'fil', 'tl', 'fi', 'fr', 'fy', 'gaa', 'gl', 'ka', 'de', 'el', 'gn', 'gu', 'ht', 'ha', 'haw',
+          'iw', 'hi', 'hu', 'is', 'ig', 'id', 'ia', 'ga', 'it', 'ja', 'jw', 'kn', 'kk', 'rw', 'rn', 'kg',
+          'ko', 'kri', 'ku', 'ckb', 'ky', 'lo', 'la', 'lv', 'ln', 'lt', 'loz', 'lg', 'ach', 'mk', 'mg', 'my',
+          'ms', 'ml', 'mt', 'mi', 'mr', 'mfe', 'mo', 'mn', 'sr-me', 'ne', 'pcm', 'nso', 'no', 'nn', 'oc',
+          'or', 'om', 'ps', 'fa', 'pl', 'pt', 'pt-br', 'pt-pt', 'pa', 'qu', 'ro', 'rm', 'nyn', 'ru', 'gd',
+          'sr', 'sr-latn', 'sh', 'st', 'tn', 'crs', 'sn', 'sd', 'si', 'sk', 'sl', 'so', 'es', 'es-419', 'su',
+          'sw', 'sv', 'tg', 'ta', 'tt', 'te', 'th', 'ti', 'to', 'lua', 'tum', 'tr', 'tk', 'tw', 'ug', 'uk',
+          'ur', 'uz', 'vi', 'cy', 'wo', 'xh', 'yi', 'yo', 'zu',
         ]),
         default: 'en',
         description: 'Sets the language of the Google Scholar interface, which also affects how some result text is returned. Defaults to en.',
@@ -97,7 +96,6 @@ const properties: INodeProperties[] = [
         name: 'lr',
         type: 'options',
         options: languageOptions([
-
           '', 'lang_ar', 'lang_hy', 'lang_bg', 'lang_ca', 'lang_zh-CN', 'lang_zh-TW', 'lang_hr', 'lang_cs',
           'lang_da', 'lang_nl', 'lang_en', 'lang_et', 'lang_tl', 'lang_fi', 'lang_fr', 'lang_de', 'lang_el',
           'lang_iw', 'lang_hi', 'lang_hu', 'lang_is', 'lang_id', 'lang_it', 'lang_ja', 'lang_ko', 'lang_lv',
@@ -105,7 +103,7 @@ const properties: INodeProperties[] = [
           'lang_sl', 'lang_es', 'lang_sv', 'lang_th', 'lang_tr', 'lang_uk', 'lang_vi',
         ]),
         default: '',
-        description: 'Restricts results to documents written in a particular language. The accepted format is lang_{2-letter language code} \u2014 for example, lang_jp for Japanese. To restrict to several languages at once, combine them with a pipe, such as lang_it|lang_de, which this single-select cannot express; supply the combined value through an expression if you need it.',
+        description: 'Restricts results to documents written in a particular language. The accepted format is lang_{2-letter language code} \u2014 for example, lang_ja for Japanese. To restrict to several languages at once, combine them with a pipe, such as lang_it|lang_de. This single-select cannot express that, so supply the combined value through an expression if you need it.',
         routing: {
           request: {
             qs: {
@@ -172,7 +170,7 @@ const properties: INodeProperties[] = [
           { name: 'Case Law: US State Courts', value: 'ffffffffffffe04' },
         ],
         default: '0',
-        description: 'Switches between article search and US case-law search, and decides whether patents are included. Defaults to 0 (articles, no patents). To target one specific court, append its code to 4 \u2014 for example 4,192 \u2014 which this single-select cannot express; supply that value through an expression if you need it. Note: This does not control citations; use the Citations filter for those.',
+        description: 'Switches between article search and US case-law search, and decides whether patents are included. Defaults to 0 (articles, no patents). To target one specific court, append its code to 4, for example 4,192. This single-select cannot express that, so supply that value through an expression if you need it. Note: This does not control citations. Use the Citations filter for those.',
         routing: {
           request: {
             qs: {
