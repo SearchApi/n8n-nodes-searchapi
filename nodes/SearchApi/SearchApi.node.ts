@@ -36,10 +36,30 @@ const engines: Engine[] = ENGINE_GROUPS.flatMap((group) => group.engines.map((va
 
 const AI_AGENT_PLACEHOLDER_STRINGS = ['undefined', 'null'];
 
+function isLiteralQuery(parameters: Record<string, unknown> | undefined, value: string): boolean {
+	const params = parameters ?? {};
+	const saved = [
+		params.q,
+		...Object.values(params)
+			.filter((field): field is Record<string, unknown> => typeof field === 'object' && field !== null && !Array.isArray(field))
+			.map((collection) => collection.q),
+	].filter((q) => q !== undefined);
+	return saved.includes(value) && !saved.some((q) => typeof q === 'string' && q.startsWith('='));
+}
+
 async function stripEmptyQueryParams(this: IExecuteSingleFunctions, requestOptions: IHttpRequestOptions): Promise<IHttpRequestOptions> {
 	if (requestOptions.qs) {
 		for (const key of Object.keys(requestOptions.qs)) {
 			const rawValue = requestOptions.qs[key];
+			// A literal search query can have the same text as an agent placeholder.
+			if (
+				key === 'q' &&
+				typeof rawValue === 'string' &&
+				AI_AGENT_PLACEHOLDER_STRINGS.includes(rawValue) &&
+				isLiteralQuery(this.getNode().parameters, rawValue)
+			) {
+				continue;
+			}
 			const value = Array.isArray(rawValue)
 				? rawValue.filter((v) => v !== '' && v != null && !AI_AGENT_PLACEHOLDER_STRINGS.includes(v as string)).join(',')
 				: rawValue;
