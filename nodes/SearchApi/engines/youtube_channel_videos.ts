@@ -97,7 +97,7 @@ const properties: INodeProperties[] = [
         type: 'string',
         typeOptions: { password: true },
         default: '',
-        description: 'A token used to retrieve the next page of videos or apply specific filters such as "Popular" or "Oldest". On the first request, the API response includes a pagination.filters array, which provides tokens for different sorting options. The default sorting is "Most Recent". Use the next_page_token for a selected filter to retrieve results for that filter. For subsequent requests within the same filter, use the pagination.next_page_token from the response to continue pagination.Note: Tokens can grow large (8KB+) after several pages. If you encounter 413 or 414 errors, use a POST request with the token in the JSON body instead of the URL query string.',
+        description: 'A token used to retrieve the next page of videos or apply specific filters such as "Popular" or "Oldest". On the first request, the API response includes a pagination.filters array, which provides tokens for different sorting options. The default sorting is "Most Recent". Use the next_page_token for a selected filter to retrieve results for that filter. For subsequent requests within the same filter, use the pagination.next_page_token from the response to continue pagination. The node sends requests with a token as JSON via POST to avoid URL length limits.',
         routing: {
           request: {
             qs: {
