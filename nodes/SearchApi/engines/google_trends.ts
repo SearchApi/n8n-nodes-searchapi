@@ -102,7 +102,7 @@ const properties: INodeProperties[] = [
           { name: 'Region', value: 'REGION' },
         ],
         default: '',
-        description: 'The level of the locations Interest by Region returns. Automatic uses City when a location is set and Country otherwise. Country works only worldwide. Google Trends often has no city data for a search. For a country such as US, Region has data more often. Region needs a country-level location, so use US rather than US-CA.',
+        description: 'The level of the locations Interest by Region returns. Automatic uses City when a location is set and Country otherwise. Country works only worldwide. Google Trends often has no city data for a search. For a country such as US, Region has data more often. Region needs a country location such as US. It fails worldwide and with US-CA.',
         displayOptions: {
           show: {
             '/data_type': ['GEO_MAP'],
