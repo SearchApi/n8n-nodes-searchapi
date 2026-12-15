@@ -60,3 +60,6 @@ export { google_trends } from './google_trends';
 export { google_trends_trending_now } from './google_trends_trending_now';
 export { google_trends_trending_now_news } from './google_trends_trending_now_news';
 export { google_trends_autocomplete } from './google_trends_autocomplete';
+export { amazon_search } from './amazon_search';
+export { amazon_product } from './amazon_product';
+export { amazon_offers } from './amazon_offers';

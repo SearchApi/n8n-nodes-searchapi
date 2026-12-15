@@ -25,6 +25,7 @@ export const LANGUAGE_OVERRIDES = {
   mv: 'Maldivian',
   ns: 'Northern Sotho',
   ry: 'Rusyn',
+  'se-se': 'Swedish (Sweden, se_SE)',
   sy: 'Syriac',
   sz: 'Silesian',
   tz: 'Tamazight',

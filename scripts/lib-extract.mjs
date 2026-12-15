@@ -4,7 +4,7 @@ import { join } from 'node:path';
 export const ENGINE_DIR = 'nodes/SearchApi/engines';
 
 export const KIND_BY_FIELD = {
-  gl: 'country', cr: 'country', country: 'country', region: 'country', country_code: 'country',
+  gl: 'country', cr: 'country', country: 'country', region: 'country', country_code: 'country', delivery_country: 'country',
   hl: 'language', lr: 'language', language: 'language', lang: 'language', content_languages: 'language',
   currency: 'currency',
   locale: 'locale',
