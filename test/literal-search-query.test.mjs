@@ -25,5 +25,8 @@ for (const version of [1, 2]) {
 		test(`v${version} sends the literal query "${query}" saved inside a collection`, async () => {
 			assert.deepEqual(await send({ search_params: { q: query } }, { q: query }), { engine: 'bing', q: query });
 		});
+		test(`v${version} strips "${query}" from an expression even if a collection saved it as text`, async () => {
+			assert.deepEqual(await send({ q: '={{ $fromAI("q") }}', search_params: { q: query } }, { q: query }), { engine: 'bing' });
+		});
 	}
 }

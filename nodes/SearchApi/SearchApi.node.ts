@@ -36,11 +36,15 @@ const engines: Engine[] = ENGINE_GROUPS.flatMap((group) => group.engines.map((va
 
 const AI_AGENT_PLACEHOLDER_STRINGS = ['undefined', 'null'];
 
-function savedQueries(parameters: Record<string, unknown>): unknown[] {
-	const nested = Object.values(parameters)
-		.filter((value): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value))
-		.map((collection) => collection.q);
-	return [parameters.q, ...nested];
+function isLiteralQuery(parameters: Record<string, unknown> | undefined, value: string): boolean {
+	const params = parameters ?? {};
+	const saved = [
+		params.q,
+		...Object.values(params)
+			.filter((field): field is Record<string, unknown> => typeof field === 'object' && field !== null && !Array.isArray(field))
+			.map((collection) => collection.q),
+	].filter((q) => q !== undefined);
+	return saved.includes(value) && !saved.some((q) => typeof q === 'string' && q.startsWith('='));
 }
 
 async function stripEmptyQueryParams(this: IExecuteSingleFunctions, requestOptions: IHttpRequestOptions): Promise<IHttpRequestOptions> {
@@ -52,7 +56,7 @@ async function stripEmptyQueryParams(this: IExecuteSingleFunctions, requestOptio
 				key === 'q' &&
 				typeof rawValue === 'string' &&
 				AI_AGENT_PLACEHOLDER_STRINGS.includes(rawValue) &&
-				savedQueries(this.getNode().parameters).includes(rawValue)
+				isLiteralQuery(this.getNode().parameters, rawValue)
 			) {
 				continue;
 			}
