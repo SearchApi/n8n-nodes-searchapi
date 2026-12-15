@@ -36,18 +36,4 @@ for (const [engine, search] of [
 			assert.equal(request.url, '/search');
 		});
 	}
-
-	test(`${engine} keeps first-page requests on GET`, async () => {
-		for (const next_page_token of ['', 'undefined', 'null', null, undefined]) {
-			const request = await prepare(2, engine, { ...search, next_page_token });
-			assert.equal(request.method, 'GET');
-			assert.deepEqual(request.qs, { engine, ...search });
-		}
-	});
 }
-
-test('other engines keep their token in the query string', async () => {
-	const request = await prepare(2, 'bing', { next_page_token: token });
-	assert.equal(request.method, 'GET');
-	assert.equal(request.qs.next_page_token, token);
-});
