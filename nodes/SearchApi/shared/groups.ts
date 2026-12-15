@@ -56,7 +56,6 @@ export const ENGINE_GROUPS: EngineGroup[] = [
 	},
 	{ name: 'Instagram', value: 'instagram', engines: ['instagram_profile'] },
 	{ name: 'LinkedIn', value: 'linkedIn', engines: ['linkedin_ad_library'] },
-	{ name: 'Reddit', value: 'reddit', engines: ['reddit_ad_library'] },
 	{ name: 'Real Estate', value: 'realEstate', engines: ['zillow', 'redfin_search', 'realtor_search'] },
 ];
 
@@ -96,7 +95,6 @@ export const SEARCH_ALIASES = [
 	'Meta Ad Library',
 	'Facebook Ads',
 	'LinkedIn Ads',
-	'Reddit Ads',
 	'Ad Library',
 	'Zillow',
 	'Redfin',
