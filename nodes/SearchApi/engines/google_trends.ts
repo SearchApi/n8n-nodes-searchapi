@@ -102,7 +102,7 @@ const properties: INodeProperties[] = [
           { name: 'Region', value: 'REGION' },
         ],
         default: '',
-        description: 'The level of the locations Interest by Region returns. Automatic uses City when a location is set and Country otherwise. Country works only worldwide. Google Trends often has no city data for a search; for a country such as US, Region has data more often. Region needs a country-level location, so use US rather than US-CA.',
+        description: 'The level of the locations Interest by Region returns. Automatic uses City when a location is set and Country otherwise. Country works only worldwide. Google Trends often has no city data for a search. For a country such as US, Region has data more often. Region needs a country-level location, so use US rather than US-CA.',
         displayOptions: {
           show: {
             '/data_type': ['GEO_MAP'],
@@ -152,7 +152,7 @@ const properties: INodeProperties[] = [
           { name: 'YouTube', value: 'youtube' },
         ],
         default: '',
-        description: 'The Google property whose searches are counted. Defaults to Web Search. Related Topics has no data for Google Images and Google Shopping; Related Queries works with both.',
+        description: 'The Google property whose searches are counted. Defaults to Web Search. Related Topics has no data for Google Images and Google Shopping. Related Queries works with both.',
         routing: {
           request: {
             qs: {
@@ -194,7 +194,7 @@ const properties: INodeProperties[] = [
           maxValue: 1439,
         },
         default: 420,
-        description: 'The time zone offset from UTC in minutes, from -1439 to 1439. It shifts the time series, and an hourly range a lot. Defaults to 420.',
+        description: 'The time zone offset in minutes behind UTC, from -1439 to 1439, so 420 is UTC-7 and -120 is UTC+2. It shifts the time series, and an hourly range a lot. Defaults to 420.',
         routing: {
           request: {
             qs: {
