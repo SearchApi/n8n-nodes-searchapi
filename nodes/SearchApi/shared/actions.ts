@@ -34,6 +34,9 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	bing_news: { action: 'Search Bing News', description: 'Get news articles from Bing News' },
 	google_jobs: { action: 'Search Google Jobs', description: 'Get job listings for a query and location' },
 
+	// Academic
+	google_scholar: { action: 'Search Google Scholar', description: 'Get academic papers with their citations, versions and US case law for a query' },
+
 	// Maps and places
 	google_maps: { action: 'Search Google Maps', description: 'Find businesses and places for a query and location' },
 	google_maps_place: { action: 'Get a Google Maps place', description: 'Get details for one place, such as address, hours and rating' },
@@ -63,6 +66,12 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	youtube_transcripts: { action: 'Get a YouTube transcript', description: 'Get the transcript of a video' },
 	youtube_trends: { action: 'Get YouTube trends', description: 'Get trending videos' },
 
+	// Trends
+	google_trends: { action: 'Get Google Trends data', description: 'Get interest over time or by region, or related queries and topics, for search terms' },
+	google_trends_trending_now: { action: 'Get trending searches', description: 'Get the searches trending now on Google in a country' },
+	google_trends_trending_now_news: { action: 'Get news for a trending search', description: 'Get the news articles of a trending search from its news token' },
+	google_trends_autocomplete: { action: 'Get Google Trends suggestions', description: 'Get the topics and search terms Google Trends suggests for a query' },
+
 	// Social profiles
 	instagram_profile: { action: 'Get an Instagram profile', description: 'Get details for one Instagram profile' },
 	tiktok_profile: { action: 'Get a TikTok profile', description: 'Get details for one TikTok profile' },
@@ -77,7 +86,6 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	meta_ad_library_page_info: { action: 'Get a Meta advertiser page', description: 'Get details for a Facebook page that runs ads' },
 	meta_ad_library_page_search: { action: 'Search Meta advertiser pages', description: 'Find Facebook pages that run ads' },
 	linkedin_ad_library: { action: 'Search LinkedIn ads', description: 'Find ads in the LinkedIn Ad Library' },
-	reddit_ad_library: { action: 'Search Reddit ads', description: 'Find ads in the Reddit Ad Library' },
 	tiktok_ads_library: { action: 'Search TikTok ads', description: 'Find ads in the TikTok Ads Library' },
 	tiktok_ads_library_advertiser_search: { action: 'Search TikTok advertisers', description: 'Find advertisers in the TikTok Ads Library' },
 	tiktok_ads_library_ad_details: { action: 'Get a TikTok ad', description: 'Get details for one ad in the TikTok Ads Library' },
@@ -86,4 +94,9 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	zillow: { action: 'Search Zillow', description: 'Get Zillow home listings for a location, with prices and details' },
 	redfin_search: { action: 'Search Redfin', description: 'Get Redfin home listings for a location, with prices and details' },
 	realtor_search: { action: 'Search Realtor.com', description: 'Get Realtor.com home listings for a location, with prices and details' },
+
+	// Amazon
+	amazon_search: { action: 'Search Amazon', description: 'Search Amazon products by keyword, category or seller, with prices and ratings' },
+	amazon_product: { action: 'Get an Amazon product', description: 'Get full product details, pricing, variants and reviews for an Amazon ASIN' },
+	amazon_offers: { action: 'Get Amazon offers', description: 'Get seller offers, conditions and shipping options for an Amazon ASIN' },
 };
