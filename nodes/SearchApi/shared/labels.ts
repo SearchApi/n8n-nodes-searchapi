@@ -287,6 +287,7 @@ export const LANGUAGE_LABELS: Record<string, string> = {
   'ay': 'Aymara',
   'az': 'Azerbaijani',
   'ba': 'Bashkir',
+  'ban': 'Balinese',
   'be': 'Belarusian',
   'bem': 'Bemba',
   'bg': 'Bulgarian',
