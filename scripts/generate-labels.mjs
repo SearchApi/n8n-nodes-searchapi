@@ -10,7 +10,7 @@ function collect() {
   const byKind = { country: new Set(), language: new Set(), currency: new Set() };
   for (const list of allLists()) {
     const kind = KIND_BY_FIELD[list.field];
-    if (!kind || !(kind in byKind)) continue;
+    if (!kind || !(kind in byKind) || list.entries.length < 15) continue;
     for (const entry of list.entries) byKind[kind].add(normalize(kind, entry.value));
   }
   for (const call of allHelperCalls()) {
