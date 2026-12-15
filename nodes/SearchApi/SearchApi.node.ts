@@ -36,6 +36,13 @@ const engines: Engine[] = ENGINE_GROUPS.flatMap((group) => group.engines.map((va
 
 const AI_AGENT_PLACEHOLDER_STRINGS = ['undefined', 'null'];
 
+function savedQueries(parameters: Record<string, unknown>): unknown[] {
+	const nested = Object.values(parameters)
+		.filter((value): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value))
+		.map((collection) => collection.q);
+	return [parameters.q, ...nested];
+}
+
 async function stripEmptyQueryParams(this: IExecuteSingleFunctions, requestOptions: IHttpRequestOptions): Promise<IHttpRequestOptions> {
 	if (requestOptions.qs) {
 		for (const key of Object.keys(requestOptions.qs)) {
@@ -45,7 +52,7 @@ async function stripEmptyQueryParams(this: IExecuteSingleFunctions, requestOptio
 				key === 'q' &&
 				typeof rawValue === 'string' &&
 				AI_AGENT_PLACEHOLDER_STRINGS.includes(rawValue) &&
-				this.getNode().parameters.q === rawValue
+				savedQueries(this.getNode().parameters).includes(rawValue)
 			) {
 				continue;
 			}

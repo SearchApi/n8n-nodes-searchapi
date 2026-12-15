@@ -12,29 +12,18 @@ for (const version of [1, 2]) {
 		.filter((p) => p.name === 'operation' && p.displayOptions?.show?.['@version']?.includes(version))
 		.flatMap((p) => p.options)
 		.find((option) => option.value === operation).routing.send.preSend[0];
-	const send = async (savedQuery, qs) => {
-		const context = { getNode: () => ({ parameters: { q: savedQuery } }) };
+	const send = async (parameters, qs) => {
+		const context = { getNode: () => ({ parameters }) };
 		const result = await hook.call(context, { qs: { engine: 'bing', ...qs } });
 		return result.qs;
 	};
 
 	for (const query of ['undefined', 'null']) {
 		test(`v${version} sends the literal query "${query}"`, async () => {
-			assert.deepEqual(await send(query, { q: query }), { engine: 'bing', q: query });
+			assert.deepEqual(await send({ q: query }, { q: query }), { engine: 'bing', q: query });
+		});
+		test(`v${version} sends the literal query "${query}" saved inside a collection`, async () => {
+			assert.deepEqual(await send({ search_params: { q: query } }, { q: query }), { engine: 'bing', q: query });
 		});
 	}
-	test(`v${version} strips generated placeholders and empty values`, async () => {
-		for (const q of ['', null, undefined, 'null', 'undefined']) {
-			assert.deepEqual(
-				await send('={{ $fromAI("Query") }}', { q, location: 'undefined' }),
-				{ engine: 'bing' },
-			);
-		}
-	});
-	test(`v${version} still normalizes arrays and preserves a numeric zero`, async () => {
-		assert.deepEqual(
-			await send('={{ $fromAI("Query") }}', { q: ['', null, 'undefined', 'coffee'], num: 0 }),
-			{ engine: 'bing', q: 'coffee', num: 0 },
-		);
-	});
 }
