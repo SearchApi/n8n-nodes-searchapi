@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 # Cancel in-progress runs for the same branch/PR to avoid wasting CI minutes.
 concurrency:
   group: ci-${{ github.ref }}
@@ -30,6 +33,9 @@ jobs:
       - name: Run lint
         run: npm run lint
 
+      - name: Check shared enumerations
+        run: npm run check:enums
+
       - name: Run build
         run: npm run build
 
@@ -45,5 +51,6 @@ jobs:
       - name: Codex links match the node description
         run: node -e "const [N]=Object.values(require('./dist/nodes/SearchApi/SearchApi.node.js'));require('assert').deepStrictEqual(new N().description.codex.resources,require('./dist/nodes/SearchApi/SearchApi.node.json').resources)"
 
+      # searchapi.io sometimes stalls a connection: reuse 4 connections and retry any error.
       - name: Docs links load
-        run: grep -rhoE 'https://www\.searchapi\.io/(docs|users)/[A-Za-z0-9/_-]*[A-Za-z0-9]' nodes credentials | sort -u | xargs -P8 -n1 curl -fsSL --retry 2 -o /dev/null
+        run: grep -rhoE 'https://www\.searchapi\.io/(docs|users)/[A-Za-z0-9/_-]*[A-Za-z0-9]' nodes credentials | sort -u | xargs -P4 -n20 curl -fsSL --fail-early --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 > /dev/null
