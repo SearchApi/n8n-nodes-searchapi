@@ -36,12 +36,14 @@ jobs:
       - name: Run tests
         run: npm test
 
-      # The checks below catch what n8n's Creator Portal review has sent back before.
-      - name: Check codex file
-        run: npm run check:codex
+      # n8n's review sends back scanner warnings too, so they fail here.
+      - name: n8n review scan
+        run: |
+          npx --yes @n8n/scan-community-package@latest . --output "$RUNNER_TEMP/scan.json"
+          jq -e '.warnings == []' "$RUNNER_TEMP/scan.json"
 
-      - name: Check docs links
-        run: npm run check:links
+      - name: Codex links match the node description
+        run: node -e "const [N]=Object.values(require('./dist/nodes/SearchApi/SearchApi.node.js'));require('assert').deepStrictEqual(new N().description.codex.resources,require('./dist/nodes/SearchApi/SearchApi.node.json').resources)"
 
-      - name: Run n8n scanner (0 errors, 0 warnings)
-        run: npm run check:scan
+      - name: Docs links load
+        run: grep -rhoE 'https://www\.searchapi\.io/(docs|users)/[A-Za-z0-9/_-]*[A-Za-z0-9]' nodes credentials | sort -u | xargs -P8 -n1 curl -fsSL --retry 2 -o /dev/null

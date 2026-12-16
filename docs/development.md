@@ -34,16 +34,8 @@ The SearchApi.io community node for n8n. One node (`nodes/SearchApi/SearchApi.no
 
 - `npm run build` and `npm run lint`. Use `npm run lint:fix` for the auto-fixable rules.
 - `npm run check:enums` compares option lists with the API specs in `../searchapi.io/public/openapi`.
-
-## Before publishing
-
-n8n's Creator Portal review sends back every scanner warning, not just errors. CI runs these after the build, so run them locally too:
-
-- `npm run check:scan` runs n8n's scanner (`@n8n/scan-community-package`, latest) on the files `npm pack` ships. Fails on any error or warning. Catches codex `node` id and `nodeVersion`, label casing, non-themed icons and `eslint-disable` comments (the scanner ignores them).
-- `npm run check:codex` checks `SearchApi.node.json`: `node` is `<package>.<node name>`, `nodeVersion` is the newest `version` (`[1, 2]` → `"2.0"`), and `categories`, `alias`, `resources` match `codex` in the node description.
-- `npm run check:links` opens every docs link the node shows and fails on any that doesn't load.
-
-When you add a node version, bump `nodeVersion` in `SearchApi.node.json` in the same PR.
+- `npx @n8n/scan-community-package .` is what n8n's review runs. Reviewers send back warnings too, so it must show 0 errors and 0 warnings. CI fails on either.
+- Adding a node version? Bump `nodeVersion` in `SearchApi.node.json` in the same PR.
 
 ## Releasing
 
