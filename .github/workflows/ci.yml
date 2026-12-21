@@ -48,9 +48,10 @@ jobs:
           npx --yes @n8n/scan-community-package@latest . --output "$RUNNER_TEMP/scan.json"
           jq -e '.warnings == []' "$RUNNER_TEMP/scan.json"
 
-      - name: Codex links match the node description
-        run: node -e "const [N]=Object.values(require('./dist/nodes/SearchApi/SearchApi.node.js'));require('assert').deepStrictEqual(new N().description.codex.resources,require('./dist/nodes/SearchApi/SearchApi.node.json').resources)"
+      - name: Codex matches the node description
+        run: node -e "const [N]=Object.values(require('./dist/nodes/SearchApi/SearchApi.node.js')),p=({categories,alias,resources})=>({categories,alias,resources});require('assert').deepStrictEqual(p(new N().description.codex),p(require('./dist/nodes/SearchApi/SearchApi.node.json')))"
 
       # searchapi.io sometimes stalls a connection: reuse 4 connections and retry any error.
+      # No redirects: a removed page that redirects to the homepage must fail.
       - name: Docs links load
-        run: grep -rhoE 'https://www\.searchapi\.io/(docs|users)/[A-Za-z0-9/_-]*[A-Za-z0-9]' nodes credentials | sort -u | xargs -P4 -n20 curl -fsSL --fail-early --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 > /dev/null
+        run: grep -rhoE 'https://www\.searchapi\.io/(docs|users)/[A-Za-z0-9/_-]*[A-Za-z0-9]' nodes credentials | sort -u | xargs -P4 -n20 curl -fsSL --max-redirs 0 --fail-early --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 > /dev/null
