@@ -34,7 +34,8 @@ The SearchApi.io community node for n8n. One node (`nodes/SearchApi/SearchApi.no
 
 - `npm run build` and `npm run lint`. Use `npm run lint:fix` for the auto-fixable rules.
 - `npm run check:enums` compares option lists with the API specs in `../searchapi.io/public/openapi`.
-- `npx @n8n/scan-community-package .` is what n8n's review runs. It must pass with 0 findings.
+- `npx @n8n/scan-community-package .` is what n8n's review runs. Reviewers send back warnings too, so it must show 0 errors and 0 warnings. CI fails on either.
+- Adding a node version? Bump `nodeVersion` in `SearchApi.node.json` in the same PR.
 
 ## Releasing
 
