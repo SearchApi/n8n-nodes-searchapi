@@ -9,6 +9,7 @@ export interface EngineAction {
 export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	// Web search
 	google: { action: 'Search Google', description: 'Get Google web results for a query, such as organic results, ads and answer boxes' },
+	google_resolve: { action: 'Resolve Google links', description: 'Get destination URLs for Google redirect tokens returned by SearchApi' },
 	google_rank_tracking: { action: 'Track Google rankings', description: 'Get organic Google positions for a query to track where a site ranks' },
 	bing: { action: 'Search Bing', description: 'Get Bing web results for a query' },
 	baidu: { action: 'Search Baidu', description: 'Get Baidu web results for a query' },
