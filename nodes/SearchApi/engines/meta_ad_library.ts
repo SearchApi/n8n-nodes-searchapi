@@ -25,11 +25,44 @@ const properties: INodeProperties[] = [
         name: 'location_id',
         type: 'string',
         default: '',
-        description: 'Filters ads based on a specific geographic location using Meta Ad Library\'s location targeting feature. This parameter must be used together with location_name and location_type to define the targeted area. All three values can be obtained using our Page Search API, which supports location search aligned with Meta Ad Library\'s internal targeting system.',
+        description: 'ID of the location to filter ads by. Needs Location Name, Location Type, and an Ad Type of Housing Ads, Employment Ads or Credit Ads. Get all three location values from the location_results of Meta Ad Library Page Search.',
         routing: {
           request: {
             qs: {
               location_id: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Location Name',
+        name: 'location_name',
+        type: 'string',
+        default: '',
+        description: 'Name of the location set in Location ID, as returned by Meta Ad Library Page Search (e.g., London, United Kingdom). Required with Location ID.',
+        routing: {
+          request: {
+            qs: {
+              location_name: '={{$value}}',
+            },
+          },
+        },
+      },
+      {
+        displayName: 'Location Type',
+        name: 'location_type',
+        type: 'options',
+        options: [
+          { name: 'City', value: 'CITY' },
+          { name: 'Country', value: 'COUNTRY' },
+          { name: 'Region', value: 'REGION' },
+        ],
+        default: 'CITY',
+        description: 'Type of the location set in Location ID, as returned by Meta Ad Library Page Search. Required with Location ID.',
+        routing: {
+          request: {
+            qs: {
+              location_type: '={{$value}}',
             },
           },
         },
