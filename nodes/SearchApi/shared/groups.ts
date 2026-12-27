@@ -12,7 +12,7 @@ export const ENGINE_GROUPS: EngineGroup[] = [
 	{
 		name: 'Google',
 		value: 'googleSearch',
-		engines: ['google', 'google_rank_tracking', 'google_ai_mode', 'google_ai_overview', 'google_images', 'google_news', 'google_scholar', 'google_jobs'],
+		engines: ['google', 'google_rank_tracking', 'google_ai_mode', 'google_ai_overview', 'google_images', 'google_news', 'google_scholar', 'google_scholar_author', 'google_scholar_cite', 'google_scholar_case_law', 'google_jobs'],
 	},
 	{
 		name: 'Google Maps',
@@ -129,4 +129,5 @@ export const SEARCH_ALIASES = [
 	'Academic',
 	'Citations',
 	'Research Papers',
+	'Case Law',
 ];

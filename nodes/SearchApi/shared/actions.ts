@@ -36,6 +36,9 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 
 	// Academic
 	google_scholar: { action: 'Search Google Scholar', description: 'Get academic papers with their citations, versions and US case law for a query' },
+	google_scholar_author: { action: 'Get a Google Scholar author', description: 'Get an author profile with their articles, citation metrics, co-authors and mandates' },
+	google_scholar_cite: { action: 'Get Google Scholar citations', description: 'Get the formatted citations and bibliography links of an article' },
+	google_scholar_case_law: { action: 'Get a Google Scholar case', description: 'Get the opinion of a US court case with the cases it references' },
 
 	// Maps and places
 	google_maps: { action: 'Search Google Maps', description: 'Find businesses and places for a query and location' },
