@@ -78,6 +78,16 @@ async function requestQs(engine, parameters) {
 	return sent;
 }
 
+// Finds a field, or an option inside a collection, as the node declares it for an
+// engine. Declaration-level checks read `default` and `typeOptions` from here, so a
+// wrong default or cap fails even though a request built with an explicit value
+// would not notice.
+function declared(engine, name, option) {
+	const field = shownProperties(SHAPES[2](engine, {})).find((p) => p.name === name);
+	if (!option) return field;
+	return field?.options?.find((o) => o.name === option);
+}
+
 test('the new Scholar engines are registered in the engine catalog', () => {
 	for (const engine of ENGINES) {
 		const groups = ENGINE_GROUPS.filter((g) => g.engines.includes(engine));
@@ -136,12 +146,94 @@ test('the only lookup key of Cite and Case Law is required', () => {
 });
 
 // A filter added but left at its default must send nothing, as review #21 asked.
-test('Search Type and Sort By left at their defaults are dropped', async () => {
+// The defaults come from the declaration, so moving one off its no-op value fails
+// here rather than silently narrowing every search that opens the collection.
+test('every Filters option left at its declared default is dropped', async () => {
+	const filters = declared('google_scholar_author', 'filters');
+	assert.ok(filters?.options?.length, 'the author engine declares no Filters options');
+
+	const atDefaults = Object.fromEntries(filters.options.map((o) => [o.name, o.default]));
+	assert.deepEqual(
+		Object.keys(atDefaults).sort(),
+		['agencyid', 'sortby', 'view_op'],
+		'the Filters options changed; check whether each new default is a no-op',
+	);
+
 	for (const version of [1, 2]) {
 		const qs = await requestQs('google_scholar_author', SHAPES[version]('google_scholar_author', {
-			author_id: 'JicYPdAAAAAJ', filters: { view_op: '', sortby: '' },
+			author_id: 'JicYPdAAAAAJ', filters: atDefaults,
 		}));
-		assert.deepEqual(qs, { engine: 'google_scholar_author', author_id: 'JicYPdAAAAAJ' });
+		assert.deepEqual(
+			qs,
+			{ engine: 'google_scholar_author', author_id: 'JicYPdAAAAAJ' },
+			`version ${version} sends a filter that was left at its default`,
+		);
+	}
+});
+
+// The spec fixes these numbers: num is 1-100 default 20, page starts at 1, hl is en.
+// A request built with explicit values cannot catch a wrong cap or default.
+test('pagination and language defaults match the spec', () => {
+	const num = declared('google_scholar_author', 'pagination', 'num');
+	assert.equal(num.default, 20, 'num must default to 20');
+	assert.equal(num.typeOptions.minValue, 1);
+	assert.equal(num.typeOptions.maxValue, 100, 'the API allows up to 100 articles per page');
+
+	const page = declared('google_scholar_author', 'pagination', 'page');
+	assert.equal(page.default, 1);
+	assert.equal(page.typeOptions.minValue, 1);
+
+	for (const engine of ['google_scholar_author', 'google_scholar_cite']) {
+		assert.equal(declared(engine, 'localization', 'hl').default, 'en', `${engine} must default hl to en`);
+	}
+});
+
+// `npm run check:enums` only validates against the OpenAPI specs, which are not
+// checked out in CI, so it passes vacuously there. The Author and Cite specs carry
+// the same hl enum as the base engine, so hold the three lists to each other: that
+// is the one part of the enum this suite can police on its own.
+test('the hl list matches the base Google Scholar engine', () => {
+	const base = declared('google_scholar', 'localization', 'hl').options;
+	assert.equal(base.length, 149, 'the base Scholar hl list changed; re-check it against the spec');
+
+	for (const engine of ['google_scholar_author', 'google_scholar_cite']) {
+		assert.deepEqual(
+			declared(engine, 'localization', 'hl').options,
+			base,
+			`${engine} declares a different hl list from google_scholar`,
+		);
+	}
+});
+
+// Two invariants that a request built from explicit values cannot see: a dropdown
+// whose default is not one of its own options renders empty in the editor, and a
+// docsUrl copied from a sibling engine points reviewers at the wrong page.
+test('every dropdown default is one of its own options', () => {
+	for (const engine of ENGINES) {
+		const fields = shownProperties(SHAPES[2](engine, {}));
+		const dropdowns = fields.flatMap((field) =>
+			field.type === 'options'
+				? [[field.name, field]]
+				: (field.options ?? []).filter((o) => o.type === 'options').map((o) => [`${field.name}.${o.name}`, o]),
+		);
+		for (const [path, dropdown] of dropdowns) {
+			const values = dropdown.options.map((o) => o.value);
+			assert.ok(
+				values.includes(dropdown.default),
+				`${engine} ${path} defaults to ${JSON.stringify(dropdown.default)}, which is not one of its options`,
+			);
+		}
+	}
+});
+
+test('each engine links to its own documentation page', () => {
+	const engines = require('../dist/nodes/SearchApi/engines/index.js');
+	for (const engine of ENGINES) {
+		const { docsUrl } = engines[engine];
+		assert.ok(
+			docsUrl.includes(engine.replace(/_/g, '-')),
+			`${engine} links to ${docsUrl}, which is not its own docs page`,
+		);
 	}
 });
 
