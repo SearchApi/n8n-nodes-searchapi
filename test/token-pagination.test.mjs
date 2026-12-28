@@ -19,14 +19,17 @@ async function prepare(version, engine, params) {
 }
 
 const token = 'a+/='.repeat(2500);
+// The most points the Zillow docs allow.
+const polygon = JSON.stringify(Array.from({ length: 1000 }, (_, i) => [29 + i / 10000, -98 - i / 10000]));
 
 for (const [engine, search] of [
-	['youtube_channel_videos', { channel_id: '@example' }],
-	['meta_ad_library', { q: 'coffee' }],
+	['youtube_channel_videos', { channel_id: '@example', next_page_token: token }],
+	['meta_ad_library', { q: 'coffee', next_page_token: token }],
+	['zillow', { polygon, listing_status: 'for_rent', beds_min: 2 }],
 ]) {
 	for (const version of [1, 2]) {
-		test(`v${version} ${engine} sends pagination tokens in a JSON body after cleanup`, async () => {
-			const params = { ...search, next_page_token: token, zero_retention: true };
+		test(`v${version} ${engine} sends long parameters in a JSON body after cleanup`, async () => {
+			const params = { ...search, zero_retention: true };
 			const request = await prepare(version, engine, { ...params, unused: '' });
 			assert.equal(request.method, 'POST');
 			assert.equal(request.headers['Content-Type'], 'application/json');
