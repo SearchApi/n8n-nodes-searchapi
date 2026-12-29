@@ -63,6 +63,7 @@ export const ENGINE_GROUPS: EngineGroup[] = [
 	{ name: 'LinkedIn', value: 'linkedIn', engines: ['linkedin_ad_library'] },
 	{ name: 'Real Estate', value: 'realEstate', engines: ['zillow', 'redfin_search', 'realtor_search'] },
 	{ name: 'Amazon', value: 'amazon', engines: ['amazon_search', 'amazon_product', 'amazon_offers'] },
+	{ name: 'Jobs', value: 'jobs', engines: ['linkedin_jobs', 'linkedin_job_details', 'indeed_jobs', 'glassdoor_jobs'] },
 ];
 
 // Search words for the n8n node search. n8n only matches the node name and these
@@ -116,6 +117,10 @@ export const SEARCH_ALIASES = [
 	'Amazon Product',
 	'Amazon Offers',
 	'ASIN',
+	'LinkedIn Jobs',
+	'Indeed',
+	'Glassdoor',
+	'Job Search',
 	'SERP API',
 	'SEO',
 	'Scraper',

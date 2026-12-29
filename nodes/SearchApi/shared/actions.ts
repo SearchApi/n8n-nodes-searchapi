@@ -33,6 +33,10 @@ export const ENGINE_ACTIONS: Record<string, EngineAction> = {
 	google_news: { action: 'Search Google News', description: 'Get news articles for a query' },
 	bing_news: { action: 'Search Bing News', description: 'Get news articles from Bing News' },
 	google_jobs: { action: 'Search Google Jobs', description: 'Get job listings for a query and location' },
+	linkedin_jobs: { action: 'Search LinkedIn Jobs', description: 'Get LinkedIn job listings for keywords, a location or a company' },
+	linkedin_job_details: { action: 'Get a LinkedIn job', description: 'Get one LinkedIn job with its full description, pay range and applicant count' },
+	indeed_jobs: { action: 'Search Indeed Jobs', description: 'Get Indeed job listings with salary and description for a query and location' },
+	glassdoor_jobs: { action: 'Search Glassdoor Jobs', description: 'Get Glassdoor job listings with company rating and pay range' },
 
 	// Academic
 	google_scholar: { action: 'Search Google Scholar', description: 'Get academic papers with their citations, versions and US case law for a query' },
