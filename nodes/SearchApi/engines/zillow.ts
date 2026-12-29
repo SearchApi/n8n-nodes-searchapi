@@ -114,7 +114,7 @@ const properties: INodeProperties[] = [
         type: 'string',
         default: '',
         placeholder: '[[29.4520,-98.4790],[29.4170,-98.4500],[29.3990,-98.5080]]',
-        description: 'Shape to search in. Format: [[lat,lng],[lat,lng],[lat,lng],...] with 3 to 1000 points. The last point connects back to the first. Cannot be used together with Bounding Box or Latitude, Longitude and Radius.',
+        description: 'Shape to search in. Format: [[lat,lng],[lat,lng],[lat,lng],...] with 3 to 1000 points. The last point connects back to the first. Cannot be used together with Bounding Box or Latitude, Longitude and Radius. The node sends requests with a polygon as JSON via POST to avoid URL length limits.',
         routing: {
           request: {
             qs: {
