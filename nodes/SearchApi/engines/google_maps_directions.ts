@@ -12,6 +12,10 @@ const resource: INodePropertyOptions = {
   value: 'google_maps_directions'
 };
 
+// The API takes these as a JSON list, even for one value: ["tolls"]. This picks the values out of
+// one choice, a list or JSON text. If there are none it gives 'null', which stripEmptyQueryParams drops.
+const jsonList = '={{ JSON.stringify(String($value).match(/\\b(?!null\\b|undefined\\b)\\w+/g)) }}';
+
 const properties: INodeProperties[] = [
   {
     displayName: 'From',
@@ -67,7 +71,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              avoid: '={{$value}}',
+              avoid: jsonList,
             },
           },
         },
@@ -107,7 +111,7 @@ const properties: INodeProperties[] = [
         routing: {
           request: {
             qs: {
-              prefer: '={{$value}}',
+              prefer: jsonList,
             },
           },
         },
