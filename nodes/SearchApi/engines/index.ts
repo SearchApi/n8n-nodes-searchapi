@@ -63,3 +63,7 @@ export { google_trends_autocomplete } from './google_trends_autocomplete';
 export { amazon_search } from './amazon_search';
 export { amazon_product } from './amazon_product';
 export { amazon_offers } from './amazon_offers';
+export { linkedin_jobs } from './linkedin_jobs';
+export { linkedin_job_details } from './linkedin_job_details';
+export { indeed_jobs } from './indeed_jobs';
+export { glassdoor_jobs } from './glassdoor_jobs';
